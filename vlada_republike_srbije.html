@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vlada Republike Srbije — Chronos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Pure black minimalist canvas */
+      --bg-page: #000000;
+      --bg-panel: #0A0E14;
+      --bg-elevated: #101620;
+      --bg-hover: #141C28;
+
+      --ink-primary: #F2F5F8;
+      --ink-secondary: #94A3B8;
+      --ink-muted: #5F6F82;
+
+      --rule: #161E29;
+      --rule-strong: #243040;
+
+      /* Semantic diff palette — reserved exclusively for changed events & connectors */
+      --diff-added: #38BDF8;
+      --diff-added-bg: rgba(56, 189, 248, 0.065);
+      --diff-added-border: rgba(56, 189, 248, 0.24);
+
+      --diff-enriched: #2DD4BF;
+      --diff-enriched-bg: rgba(45, 212, 191, 0.06);
+      --diff-enriched-border: rgba(45, 212, 191, 0.24);
+
+      --diff-disputed: #FBBF24;
+      --diff-disputed-bg: rgba(251, 191, 36, 0.07);
+      --diff-disputed-border: rgba(251, 191, 36, 0.28);
+
+      --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 5px;
+      --radius-md: 9px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--diff-added);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 28px 96px;
+    }
+
+    /* ── Compact Top Header ─────────────────────────────────── */
+    .topic-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 28px;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topic-intro {
+      max-width: 700px;
+    }
+
+    .topic-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .topic-description {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .level-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .level-btn {
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      transition: color 140ms ease, background-color 140ms ease;
+    }
+
+    .level-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .level-btn[aria-pressed="true"] {
+      color: var(--ink-primary);
+      background-color: var(--bg-hover);
+      box-shadow: inset 0 0 0 1px var(--rule-strong);
+    }
+
+    .level-count {
+      margin-left: 4px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .changed-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--rule-strong);
+      font-variant-numeric: tabular-nums;
+      transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .changed-toggle:hover {
+      color: var(--ink-primary);
+      border-color: #36475C;
+    }
+
+    .changed-toggle[aria-pressed="true"] {
+      color: var(--diff-added);
+      background-color: var(--diff-added-bg);
+      border-color: var(--diff-added-border);
+    }
+
+    .changed-toggle[hidden] {
+      display: none;
+    }
+
+    .changed-toggle-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--diff-added);
+    }
+
+    .discrepancies-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--rule-strong);
+      font-variant-numeric: tabular-nums;
+      transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .discrepancies-toggle-btn:hover {
+      color: var(--ink-primary);
+      border-color: #36475C;
+    }
+
+    .discrepancies-toggle-btn[aria-pressed="true"] {
+      color: var(--diff-disputed);
+      background-color: var(--diff-disputed-bg);
+      border-color: var(--diff-disputed-border);
+    }
+
+    .discrepancies-toggle-btn[hidden] {
+      display: none;
+    }
+
+    .discrepancies-toggle-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--diff-disputed);
+    }
+
+    /* ── Multi-Select News Source Filter ────────────────────── */
+    .source-filter {
+      position: relative;
+    }
+
+    .source-filter[hidden] {
+      display: none;
+    }
+
+    .source-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--rule-strong);
+      font-variant-numeric: tabular-nums;
+      transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .source-filter-btn:hover {
+      color: var(--ink-primary);
+      border-color: #36475C;
+    }
+
+    .source-filter-btn.has-selection {
+      color: var(--diff-added);
+      background-color: var(--diff-added-bg);
+      border-color: var(--diff-added-border);
+    }
+
+    .source-filter-caret {
+      width: 10px;
+      height: 10px;
+      color: currentColor;
+      opacity: 0.75;
+      transition: transform 150ms ease;
+    }
+
+    .source-filter-btn[aria-expanded="true"] .source-filter-caret {
+      transform: rotate(180deg);
+    }
+
+    .source-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 280px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78);
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .source-popover[hidden] {
+      display: none;
+    }
+
+    .source-search-wrap {
+      padding: 10px 10px 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .source-search-wrap[hidden] {
+      display: none;
+    }
+
+    .source-search-input {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-strong);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font: inherit;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+
+    .source-search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .source-search-input:focus {
+      border-color: var(--diff-added);
+    }
+
+    .source-options {
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      max-height: 256px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .source-option-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    .source-option-label:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .source-option-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .source-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      border-radius: 3px;
+      border: 1px solid var(--rule-strong);
+      background-color: var(--bg-page);
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .source-checkbox:checked {
+      background-color: var(--diff-added);
+      border-color: var(--diff-added);
+    }
+
+    .source-checkbox:checked::after {
+      content: "";
+      width: 8px;
+      height: 5px;
+      border-left: 1.7px solid #000000;
+      border-bottom: 1.7px solid #000000;
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+
+    .source-option-name {
+      font-size: 0.81rem;
+      color: var(--ink-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .source-option-count {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .source-options-empty {
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .source-popover-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--rule);
+      background-color: #05070B;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .source-clear-btn {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 140ms ease;
+    }
+
+    .source-clear-btn:hover:not(:disabled) {
+      color: var(--ink-primary);
+    }
+
+    .source-clear-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    /* Active source filter strip above timeline */
+    .active-source-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 14px;
+      padding-left: 172px;
+    }
+
+    .active-source-bar[hidden] {
+      display: none;
+    }
+
+    .active-source-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--diff-added);
+      background-color: var(--diff-added-bg);
+      border: 1px solid var(--diff-added-border);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .source-chip:hover {
+      background-color: rgba(56, 189, 248, 0.13);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .source-chip-remove {
+      font-size: 0.85rem;
+      line-height: 1;
+      opacity: 0.8;
+    }
+
+    .active-source-clear {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      padding: 3px 4px;
+      transition: color 140ms ease;
+    }
+
+    .active-source-clear:hover {
+      color: var(--ink-primary);
+    }
+
+    .source-link.is-matched-source {
+      border-color: var(--diff-added-border);
+      background-color: var(--diff-added-bg);
+    }
+
+    .empty-state-actions {
+      margin-top: 12px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* ── Two-Column Workspace + SVG Connector Layer ─────────── */
+    .workspace {
+      position: relative;
+    }
+
+    .connectors-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 4;
+    }
+
+    .connector-path {
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      opacity: 0.48;
+      transition: opacity 160ms ease, stroke-width 160ms ease;
+    }
+
+    .connector-path.is-active {
+      opacity: 1;
+      stroke-width: 2.25;
+    }
+
+    .connector-path.is-dimmed {
+      opacity: 0.14;
+    }
+
+    .connector-dot {
+      opacity: 0.72;
+      transition: opacity 160ms ease;
+    }
+
+    .connector-dot.is-active {
+      opacity: 1;
+    }
+
+    .connector-dot.is-dimmed {
+      opacity: 0.18;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 64px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── Left Column: Wide Blue-Gradient Timeline ───────────── */
+    .timeline-column {
+      min-width: 0;
+    }
+
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+
+    /*
+     * Row grid: 108px date | 16px gap | 32px rail | 16px gap | 1fr content
+     * Rail center = 108 + 16 + 16 = 140px
+     * 12px wide gradient spine: left = 134px, width = 12px
+     * Lighter blue at top (current), darker deep blue at bottom (past)
+     */
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 134px;
+      top: 10px;
+      bottom: 10px;
+      width: 12px;
+      border-radius: 999px;
+      background: linear-gradient(
+        180deg,
+        #BAE6FD 0%,
+        #38BDF8 18%,
+        #2563EB 52%,
+        #162F6A 80%,
+        #0A1529 100%
+      );
+    }
+
+    .timeline-list.is-empty::before {
+      display: none;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 108px 32px minmax(0, 1fr);
+      gap: 0 16px;
+      align-items: start;
+      position: relative;
+    }
+
+    .timeline-row + .timeline-row {
+      margin-top: 6px;
+    }
+
+    .row-date {
+      padding-top: 13px;
+      text-align: right;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .timeline-row.is-changed .row-date {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .row-rail {
+      position: relative;
+      height: 100%;
+    }
+
+    /* Faint horizontal tick connecting the date to the left edge of the blue spine */
+    .row-tick {
+      position: absolute;
+      left: -10px;
+      top: 21px;
+      width: 20px;
+      height: 1px;
+      background-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .timeline-row.is-supporting .row-tick {
+      background-color: rgba(148, 163, 184, 0.18);
+    }
+
+    .timeline-row.is-changed .row-tick {
+      background-color: rgba(148, 163, 184, 0.55);
+    }
+
+    /* Event content */
+    .event-body {
+      position: relative;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .timeline-row.is-unchanged .event-body {
+      border-radius: 0;
+      border-bottom: 1px solid var(--rule);
+      padding-left: 12px;
+    }
+
+    .timeline-row.is-unchanged:last-child .event-body {
+      border-bottom-color: transparent;
+    }
+
+    .timeline-row[data-diff="added"] .event-body {
+      background-color: var(--diff-added-bg);
+      border-color: var(--diff-added-border);
+      border-left-color: var(--diff-added);
+    }
+
+    .timeline-row[data-diff="enriched"] .event-body {
+      background-color: var(--diff-enriched-bg);
+      border-color: var(--diff-enriched-border);
+      border-left-color: var(--diff-enriched);
+    }
+
+    .timeline-row[data-diff="disputed"] .event-body {
+      background-color: var(--diff-disputed-bg);
+      border-color: var(--diff-disputed-border);
+      border-left-color: var(--diff-disputed);
+    }
+
+    .timeline-row.is-linked-hover[data-diff="added"] .event-body {
+      background-color: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    .timeline-row.is-linked-hover[data-diff="enriched"] .event-body {
+      background-color: rgba(45, 212, 191, 0.11);
+      border-color: rgba(45, 212, 191, 0.5);
+    }
+    .timeline-row.is-linked-hover[data-diff="disputed"] .event-body {
+      background-color: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+    .timeline-row.is-unchanged.is-linked-hover .event-body {
+      background-color: rgba(56, 189, 248, 0.06);
+      border-radius: var(--radius-md);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    /* Anchor point on right edge of changed event for SVG connector */
+    .event-anchor {
+      position: absolute;
+      right: -1px;
+      top: 22px;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    @keyframes citePulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+      45% { box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.15); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    .timeline-row.is-pulsed .event-body {
+      animation: citePulse 1.05s ease-out;
+    }
+
+    .event-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+      font-size: 0.78rem;
+    }
+
+    .diff-label {
+      font-weight: 600;
+    }
+
+    .timeline-row[data-diff="added"] .diff-label { color: var(--diff-added); }
+    .timeline-row[data-diff="enriched"] .diff-label { color: var(--diff-enriched); }
+    .timeline-row[data-diff="disputed"] .diff-label { color: var(--diff-disputed); }
+
+    .diff-note {
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .event-summary {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.56;
+      color: var(--ink-primary);
+    }
+
+    .timeline-row.is-supporting:not(.is-changed) .event-summary {
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Inline canonical discrepancies view (editorial left-rule annotation, expanded by default) */
+    .event-discrepancies {
+      margin-top: 11px;
+      padding: 2px 0 2px 14px;
+      border-left: 2px solid var(--diff-disputed);
+    }
+
+    .timeline-row[data-diff="disputed"] .event-discrepancies {
+      border-left-color: rgba(251, 191, 36, 0.72);
+    }
+
+    .discrepancies-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0;
+      text-align: left;
+      transition: opacity 140ms ease;
+    }
+
+    .discrepancies-header:hover .discrepancies-chevron {
+      color: var(--ink-primary);
+    }
+
+    .discrepancies-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .discrepancies-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: var(--diff-disputed);
+    }
+
+    .discrepancies-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--diff-disputed);
+    }
+
+    .discrepancies-count {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .discrepancies-chevron {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      transition: transform 160ms ease, color 140ms ease;
+    }
+
+    .discrepancies-header[aria-expanded="true"] .discrepancies-chevron {
+      transform: rotate(90deg);
+    }
+
+    .discrepancies-list {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .discrepancies-list[hidden] {
+      display: none;
+    }
+
+    .discrepancy-item {
+      font-size: 0.88rem;
+      line-height: 1.54;
+      color: #E6ECF2;
+    }
+
+    .discrepancy-item + .discrepancy-item {
+      padding-top: 8px;
+      border-top: 1px solid rgba(251, 191, 36, 0.16);
+    }
+
+    .discrepancy-new-tag {
+      display: inline-block;
+      margin-left: 7px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background-color: rgba(251, 191, 36, 0.14);
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--diff-disputed);
+      vertical-align: baseline;
+    }
+
+    .event-footer {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sources-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      transition: color 140ms ease;
+    }
+
+    .sources-btn:hover,
+    .sources-btn[aria-expanded="true"] {
+      color: var(--ink-primary);
+    }
+
+    .sources-chevron {
+      width: 10px;
+      height: 10px;
+      transition: transform 160ms ease;
+    }
+
+    .sources-btn[aria-expanded="true"] .sources-chevron {
+      transform: rotate(90deg);
+    }
+
+    /* Inline sources drawer */
+    .sources-drawer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sources-drawer[hidden] {
+      display: none;
+    }
+
+    .source-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--rule-strong);
+      text-decoration: none;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .source-link:hover {
+      border-color: #475A72;
+      background-color: var(--bg-elevated);
+    }
+
+    .source-title {
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.38;
+    }
+
+    .source-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .source-new-tag {
+      font-weight: 600;
+      color: var(--diff-enriched);
+    }
+
+    .sources-extra {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      padding-left: 2px;
+    }
+
+    /* Collapsed gap marker */
+    .gap-row {
+      display: grid;
+      grid-template-columns: 108px 32px minmax(0, 1fr);
+      gap: 0 16px;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .gap-btn {
+      justify-self: start;
+      padding: 4px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      border: 1px dashed var(--rule-strong);
+      background-color: var(--bg-panel);
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+
+    .gap-btn:hover {
+      color: var(--ink-primary);
+      border-color: #60A5FA;
+    }
+
+    /* Timeline footer */
+    .timeline-footer {
+      margin-top: 22px;
+      padding-left: 172px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-expand-btn {
+      font-weight: 500;
+      color: var(--diff-added);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.4);
+      padding-bottom: 1px;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .footer-expand-btn:hover {
+      color: #BAE6FD;
+      border-color: #BAE6FD;
+    }
+
+    .footer-expand-btn[hidden] {
+      display: none;
+    }
+
+    /* ── Right Column: Sticky Run Diff Summary ──────────────── */
+    .diff-column {
+      position: sticky;
+      top: 24px;
+    }
+
+    .diff-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .briefing-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .briefing-run-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .briefing-run-label {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .shift-level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 500;
+      background-color: rgba(45, 212, 191, 0.14);
+      color: var(--diff-enriched);
+    }
+
+    .shift-level-pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    .shift-level-pill[data-level="contradiction"],
+    .shift-level-pill[data-level="narrative_reversal"] {
+      background-color: rgba(251, 191, 36, 0.15);
+      color: var(--diff-disputed);
+    }
+
+    .shift-level-pill[data-level="minor_update"] {
+      background-color: rgba(56, 189, 248, 0.14);
+      color: var(--diff-added);
+    }
+
+    .shift-level-pill[data-level="none"],
+    .shift-level-pill[data-level="baseline"] {
+      background-color: rgba(148, 163, 184, 0.12);
+      color: var(--ink-secondary);
+    }
+
+    .briefing-headline {
+      margin: 14px 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .briefing-status {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.54;
+      color: var(--ink-secondary);
+    }
+
+    /* Deterministic diff run stats strip */
+    .diff-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .diff-stats[hidden] {
+      display: none;
+    }
+
+    .diff-stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--rule);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .diff-stat-val {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .diff-stat[data-tone="added"] .diff-stat-val { color: var(--diff-added); }
+    .diff-stat[data-tone="enriched"] .diff-stat-val { color: var(--diff-enriched); }
+    .diff-stat[data-tone="disputed"] .diff-stat-val { color: var(--diff-disputed); }
+
+    .shifts-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shifts-list[hidden] {
+      display: none;
+    }
+
+    .shift-item {
+      position: relative;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--rule);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .shift-item:hover,
+    .shift-item.is-linked-hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--rule-strong);
+    }
+
+    /* Anchor on left edge of shift item aligned to outer panel border */
+    .shift-anchor {
+      position: absolute;
+      left: -23px;
+      top: 18px;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .shift-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .shift-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .shift-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .shift-tag[data-category="new_development"] { color: var(--diff-added); }
+    .shift-tag[data-category="new_development"] .shift-tag-dot { background-color: var(--diff-added); }
+
+    .shift-tag[data-category="corroborated"],
+    .shift-tag[data-category="status_change"] { color: var(--diff-enriched); }
+    .shift-tag[data-category="corroborated"] .shift-tag-dot,
+    .shift-tag[data-category="status_change"] .shift-tag-dot { background-color: var(--diff-enriched); }
+
+    .shift-tag[data-category="disputed"] { color: var(--diff-disputed); }
+    .shift-tag[data-category="disputed"] .shift-tag-dot { background-color: var(--diff-disputed); }
+
+    .shift-citations {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .cite-btn {
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      padding: 1px 6px;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .cite-btn:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    .cite-btn.is-hidden-target {
+      border-style: dashed;
+      color: var(--ink-muted);
+    }
+
+    .cite-btn.is-hidden-target:hover {
+      border-style: solid;
+      border-color: var(--diff-added);
+      color: var(--diff-added);
+    }
+
+    .shift-title {
+      margin: 0 0 3px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.38;
+    }
+
+    .shift-summary {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    /* ── Earlier Summaries Archival Ledger ──────────────────── */
+    .history-section {
+      margin-top: 22px;
+    }
+
+    .history-section[hidden] {
+      display: none;
+    }
+
+    .history-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .history-heading {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-count {
+      margin-left: 4px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .history-toggle-all {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 140ms ease;
+    }
+
+    .history-toggle-all:hover {
+      color: var(--ink-primary);
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .history-item {
+      border-bottom: 1px solid var(--rule);
+      border-left: 2px solid transparent;
+      transition: background-color 150ms ease, border-left-color 150ms ease;
+    }
+
+    .history-item.is-open {
+      background-color: #05070B;
+      border-left-color: var(--rule-strong);
+    }
+
+    .history-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 140ms ease;
+    }
+
+    .history-trigger:hover {
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+
+    .history-item.is-open .history-trigger:hover {
+      background-color: transparent;
+    }
+
+    .history-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .history-date-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .history-chevron {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      transition: transform 160ms ease, color 140ms ease;
+    }
+
+    .history-trigger:hover .history-chevron,
+    .history-item.is-open .history-chevron {
+      color: var(--ink-secondary);
+    }
+
+    .history-item.is-open .history-chevron {
+      transform: rotate(90deg);
+    }
+
+    .history-period {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .history-level {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .history-level-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--ink-muted);
+      opacity: 0.85;
+    }
+
+    .history-level[data-level="corroboration"] .history-level-dot {
+      background-color: var(--diff-enriched);
+    }
+
+    .history-level[data-level="contradiction"] .history-level-dot,
+    .history-level[data-level="narrative_reversal"] .history-level-dot {
+      background-color: var(--diff-disputed);
+    }
+
+    .history-level[data-level="minor_update"] .history-level-dot {
+      background-color: var(--diff-added);
+    }
+
+    .history-preview {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    .history-item.is-open .history-preview {
+      display: none;
+    }
+
+    .history-body {
+      padding: 2px 12px 16px 27px;
+    }
+
+    .history-body[hidden] {
+      display: none;
+    }
+
+    .history-corpus {
+      margin: 0 0 8px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-headline {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.03rem;
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .history-status {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.52;
+      color: var(--ink-secondary);
+    }
+
+    .history-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--rule);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .history-stat-val {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .history-shifts {
+      list-style: none;
+      margin: 11px 0 0;
+      padding: 10px 0 0;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-shift-item {
+      padding: 0;
+    }
+
+    .history-shift-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 2px;
+    }
+
+    .history-shift-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      opacity: 0.8;
+      background-color: var(--ink-muted);
+    }
+
+    .history-shift-tag[data-category="new_development"] .history-shift-dot {
+      background-color: var(--diff-added);
+    }
+
+    .history-shift-tag[data-category="corroborated"] .history-shift-dot,
+    .history-shift-tag[data-category="status_change"] .history-shift-dot {
+      background-color: var(--diff-enriched);
+    }
+
+    .history-shift-tag[data-category="disputed"] .history-shift-dot {
+      background-color: var(--diff-disputed);
+    }
+
+    .history-shift-title {
+      margin: 0 0 2px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--ink-primary);
+    }
+
+    .history-shift-summary {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.46;
+      color: var(--ink-secondary);
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* ── Responsive (< 960px stacks vertically, hides SVG lines) ── */
+    @media (max-width: 959px) {
+      .connectors-svg {
+        display: none;
+      }
+
+      .workspace-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .diff-column {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .page {
+        padding: 22px 16px 64px;
+      }
+
+      .timeline-list::before {
+        left: 6px;
+        width: 10px;
+      }
+
+      .timeline-row,
+      .gap-row {
+        grid-template-columns: 22px minmax(0, 1fr);
+        gap: 0 12px;
+      }
+
+      .row-date {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        padding: 6px 0 4px 0;
+        font-size: 0.76rem;
+      }
+
+      .row-rail {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+      }
+
+      .row-tick {
+        left: 16px;
+        top: 14px;
+        width: 10px;
+      }
+
+      .event-body {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 10px 14px;
+      }
+
+      .timeline-row.is-unchanged .event-body {
+        padding-left: 0;
+      }
+
+      .gap-row .row-rail {
+        grid-row: 1;
+        padding-top: 0;
+      }
+
+      .gap-btn {
+        grid-column: 2;
+      }
+
+      .timeline-footer {
+        padding-left: 34px;
+      }
+
+      .active-source-bar {
+        padding-left: 0;
+      }
+
+      .source-popover {
+        left: 0;
+        right: auto;
+        width: min(290px, calc(100vw - 32px));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Compact Top Header -->
+    <header class="topic-header">
+      <div class="topic-intro">
+        <h1 class="topic-title">Vlada Republike Srbije</h1>
+        <p class="topic-description">Prati formiranje vlade republike Srbije posle izbora u oktobru 2026, goinbe. Prati zvanične odluke vlade, sednice, zakonske predloge, mere javnih politika, imenovanja ministara, ostavke, rekonstrukcije i ključne političke događaje u vezi sa Vladom Republike Srbije.</p>
+      </div>
+
+      <div class="header-controls">
+        <div class="level-tabs" role="group" aria-label="Nivo detalja vremenske linije">
+          <button type="button" class="level-btn" data-level="1" aria-pressed="true">
+            Ključni<span class="level-count" id="count-level-1">0</span>
+          </button>
+          <button type="button" class="level-btn" data-level="2" aria-pressed="false">
+            Glavni<span class="level-count" id="count-level-2">0</span>
+          </button>
+          <button type="button" class="level-btn" data-level="3" aria-pressed="false">
+            Svi<span class="level-count" id="count-level-3">0</span>
+          </button>
+        </div>
+
+        <div class="source-filter" id="source-filter" hidden>
+          <button
+            type="button"
+            id="source-filter-btn"
+            class="source-filter-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="source-popover"
+          >
+            <span id="source-filter-label">Izvori</span>
+            <svg class="source-filter-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.75 4.5L6 7.75L9.25 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="source-popover" id="source-popover" hidden>
+            <div class="source-search-wrap" id="source-search-wrap">
+              <input
+                type="search"
+                id="source-search-input"
+                class="source-search-input"
+                placeholder="Pretraži izvore…"
+                aria-label="Pretraži izvore vesti"
+                autocomplete="off"
+              />
+            </div>
+            <ul class="source-options" id="source-options" role="group" aria-label="Filtriraj po izvoru vesti"></ul>
+            <div class="source-popover-footer">
+              <span id="source-selection-summary">Svi izvori</span>
+              <button type="button" id="source-clear-btn" class="source-clear-btn" disabled>Obriši</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="changed-only-btn" class="changed-toggle" aria-pressed="false">
+          <span class="changed-toggle-dot" aria-hidden="true"></span>
+          <span>Izmenjeno (<span id="changed-count">0</span>)</span>
+        </button>
+
+        <button type="button" id="discrepancies-only-btn" class="discrepancies-toggle-btn" aria-pressed="false" hidden>
+          <span class="discrepancies-toggle-dot" aria-hidden="true"></span>
+          <span>Neusaglašenosti (<span id="discrepancies-count">0</span>)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Two-Column Workspace: Timeline (Left) + Connector Gutter + Sticky Diff Summary (Right) -->
+    <div class="workspace" id="workspace">
+      <svg class="connectors-svg" id="connectors-svg" aria-hidden="true"></svg>
+
+      <div class="workspace-grid">
+
+        <!-- Left: Wide Blue-Gradient Canonical Timeline -->
+        <main class="timeline-column">
+          <div class="active-source-bar" id="active-source-bar" hidden aria-label="Aktivni filteri izvora"></div>
+          <ol id="timeline-list" class="timeline-list"></ol>
+
+          <div class="timeline-footer">
+            <span id="timeline-status"></span>
+            <button type="button" id="footer-expand-btn" class="footer-expand-btn" hidden></button>
+          </div>
+        </main>
+
+        <!-- Right: Sticky Run Diff Summary -->
+        <aside class="diff-column" aria-labelledby="briefing-heading">
+          <section class="diff-panel">
+            <div class="briefing-top">
+              <div class="briefing-run-meta">
+                <span class="briefing-run-label" id="run-period"></span>
+                <span id="run-corpus"></span>
+              </div>
+              <span class="shift-level-pill" id="shift-level-pill" data-level="none"></span>
+            </div>
+
+            <h2 class="briefing-headline" id="briefing-heading"></h2>
+            <p class="briefing-status" id="briefing-status"></p>
+
+            <div class="diff-stats" id="diff-stats" aria-label="Statistika promena"></div>
+
+            <ul class="shifts-list" id="shifts-list" aria-label="Promene u ovom ažuriranju"></ul>
+          </section>
+
+          <section class="history-section" id="history-section" aria-labelledby="history-heading" hidden>
+            <div class="history-header">
+              <h3 class="history-heading" id="history-heading">
+                Raniji pregledi<span class="history-count" id="history-count"></span>
+              </h3>
+              <button type="button" class="history-toggle-all" id="history-toggle-all">Proširi sve</button>
+            </div>
+            <ol class="history-list" id="history-list"></ol>
+          </section>
+        </aside>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const RUN_META = {"min_publish_date":"2026-11-11","max_publish_date":"2026-11-15","merged_at":"2026-12-06","is_baseline":false,"doc_count":134,"added_doc_count":40,"removed_doc_count":0,"total_events":326,"added_count":72,"enriched_count":5,"merged_count":2,"split_count":0,"removed_count":0,"unchanged_count":140,"new_discrepancy_count":2};
+    const DIFF_SUMMARY = {"shift_level":"minor_update","headline":"Vlada u tehničkom mandatu zvanično raskinula ugovor za Generalštab i usvojila mere za stabilizaciju cena goriva","current_status":"Vlada Republike Srbije u tehničkom mandatu nastavila je sa radom, zvanično raskinuvši ugovor sa kompanijom poveznom sa Džaredom Kušnerom za lokaciju Generalštaba, a istovremeno usvojila odluke o snabdevanju NIS-a iz državnih rezervi i produženju smanjenih akciza na naftne derivate.","shifts":[{"category":"status_change","title":"Zvanični raskid ugovora za Generalštab","summary":"Vlada je formalizovala raskid ugovora sa firmom Atlantic Incubation Partners LLC za revitalizaciju prostora Generalštaba, potvrđujući da je zaključak donet u avgustu, a proces završen početkom novembra.","cited_event_ids":[6368,6176]},{"category":"new_development","title":"Mere za stabilizaciju tržišta nafte","summary":"Vlada je donela odluku o omogućavanju kompaniji NIS snabdevanja sa do 66.000 tona sirove nafte iz državnih rezervi, kao i produženje mere smanjenih akciza na naftne derivate radi održavanja stabilnosti cena.","cited_event_ids":[6356,6359]},{"category":"new_development","title":"Povećanje minimalne zarade","summary":"Ministar finansija u tehničkom mandatu Siniša Mali izjavio je da će minimalna zarada od 1. januara biti povećana za 9,2 odsto.","cited_event_ids":[6351]}]};
+    const PREVIOUS_SUMMARIES = [{"run_meta":{"min_publish_date":"2026-11-06","max_publish_date":"2026-11-10","merged_at":"2026-12-06","is_baseline":false,"doc_count":94,"added_doc_count":19,"removed_doc_count":0,"total_events":241,"added_count":21,"enriched_count":7,"merged_count":0,"split_count":0,"removed_count":0,"unchanged_count":121,"new_discrepancy_count":0},"diff_summary":{"shift_level":"minor_update","headline":"Vlada u tehničkom mandatu pozvala na hitno konstituisanje Skupštine i usvojila plan za učešće Vojske Srbije u multinacionalnim operacijama","current_status":"Vlada Republike Srbije u tehničkom mandatu nastavila je sa radom, usvajajući ključne zaključke iz oblasti odbrane i pozivajući na hitno formiranje novog saziva Narodne skupštine, dok su istovremeno objavljena rešenja o razrešenju v.d. sekretara Ministarstva kulture.","shifts":[{"category":"new_development","title":"Poziv na hitno konstituisanje Skupštine","summary":"Vlada Srbije u tehničkom mandatu izdala je saopštenje u kojem poziva na hitno konstituisanje novog saziva Narodne skupštine i izbor nove vlade."},{"category":"new_development","title":"Usvajanje plana za multinacionalne operacije","summary":"Vlada je usvojila Zaključak o usvajanju Godišnjeg plana realizacije učešća Vojske Srbije i drugih snaga odbrane u multinacionalnim operacijama za 2026. godinu."},{"category":"status_change","title":"Razrešenje v.d. sekretara Ministarstva kulture","summary":"Objavljeno je rešenje o razrešenju Slavice Jelače sa funkcije v.d. sekretara Ministarstva kulture."}]}},{"run_meta":{"min_publish_date":"2026-11-01","max_publish_date":"2026-11-05","merged_at":"2026-12-06","is_baseline":false,"doc_count":75,"added_doc_count":28,"removed_doc_count":0,"total_events":208,"added_count":42,"enriched_count":8,"merged_count":2,"split_count":0,"removed_count":0,"unchanged_count":76,"new_discrepancy_count":2},"diff_summary":{"shift_level":"minor_update","headline":"Izborna komisija zvanično usvojila rezultate izbora dok se javna debata fokusira na budžet i stabilnost finansija","current_status":"Republička izborna komisija usvojila je konačne rezultate vanrednih izbora, čime je formalno potvrđena pobeda Studentske liste, dok ministar finansija Siniša Mali ističe stabilnost javnih finansija uoči isteka zakonskog roka za usvajanje budžeta.","shifts":[{"category":"status_change","title":"Zvanično usvajanje izbornih rezultata","summary":"Republička izborna komisija usvojila je ukupne rezultate vanrednih izbora za narodne poslanike, čime je završen proces verifikacije glasova."},{"category":"new_development","title":"Izjave o stabilnosti javnih finansija","summary":"Ministar finansija Siniša Mali izjavio je da su javne finansije stabilne i da se plate i penzije isplaćuju po planu, dok ekonomista Dejan Šoškić iz Studentske liste napominje da se budžet ne može tačno predvideti pre preuzimanja vlasti."},{"category":"new_development","title":"Analiza budžetskog roka","summary":"Profesor Milojko Arsić izjavio je da je verovatnije da će se Srbija osloniti na privremeno finansiranje umesto usvajanja budžeta do zakonskog roka od 20. decembra."}]}},{"run_meta":{"min_publish_date":"2026-10-29","max_publish_date":"2026-10-31","merged_at":"2026-12-06","is_baseline":false,"doc_count":47,"added_doc_count":23,"removed_doc_count":0,"total_events":124,"added_count":55,"enriched_count":2,"merged_count":0,"split_count":0,"removed_count":0,"unchanged_count":31,"new_discrepancy_count":3},"diff_summary":{"shift_level":"minor_update","headline":"Vlada u tehničkom mandatu usvojila ključne odluke o akcizama i evropskim integracijama dok eskalira politička tenzija oko nasilja","current_status":"Vlada Republike Srbije u tehničkom mandatu nastavila je sa radom usvajanjem odluka o privremenom smanjenju akciza i evropskim integracijama, dok se politička scena obilježava eskalacijom sukoba između vlasti i predstavnika Studentske liste nakon izbora.","shifts":[{"category":"new_development","title":"Usvajanje odluka na sednici Vlade 29. oktobra","summary":"Vlada u tehničkom mandatu usvojila je niz dokumenata iz oblasti evropskih integracija, privrede i finansija, uključujući produženje privremenog smanjenja akciza na derivate nafte za 25 odsto do 8. novembra."},{"category":"new_development","title":"Eskalacija sukoba i optužbe za zloupotrebu institucija","summary":"Ana Brnabić optužila je predstavnike Studentske liste da izdaju naloge državnim institucijama zaobilazeći zakonske procedure, što se dešava u kontekstu prethodno prijavljenih incidenata nasilja i upada u medije."},{"category":"new_development","title":"Reakcija međunarodnih faktora na unutrašnju situaciju","summary":"Evropska komesarka Marta Kos izjavila da Srbija neće moći da napreduje na evropskom putu bez uvođenja sankcija Rusiji, dok je šef Delegacije EU osudio nasilje i pozvao na suzdržanost."}]}},{"run_meta":{"min_publish_date":"2026-10-25","max_publish_date":"2026-10-28","merged_at":"2026-12-06","is_baseline":true,"doc_count":24,"added_doc_count":24,"removed_doc_count":0,"total_events":49,"added_count":0,"enriched_count":0,"merged_count":0,"split_count":0,"removed_count":0,"unchanged_count":0,"new_discrepancy_count":0},"diff_summary":null}];
+    const EVENTS = [{"id":6376,"level":3,"event_time":"2026-12-20","summary":"Ističe zakonski rok za usvajanje budžeta za 2027. godinu.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Šta ako Srbija ne dobije budžet do kraja godine","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/c620rlpj47d2o/lat","publish_date":"2026-11-05","is_new":false}]},{"id":6369,"level":3,"event_time":"2026-11-15","summary":"Kandidatkinja Studentske liste Estela Radonjić Živkov izjavila je da je stav liste da Generalštab ostane na svom mestu i da je u planu njegova obnova.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Kurir"},"documents":[{"title":"EVO ŠTA ĆE BITI S GENERALŠTABOM! Ugovor s kompanijom Džereda Kušnera raskinut, kandidatkinja Studentske liste otkrila kakav je plan","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10162540/planovi-studentske-liste-za-generalstab","publish_date":"2026-11-15","is_new":true}]},{"id":6368,"level":1,"event_time":"2026-11-14","summary":"Vlada Republike Srbije zvanično je raskinula ugovor sa firmom Atlantic Incubation Partners LLC, koja je povezana sa Džaredom Kušnerom, za revitalizaciju prostora Generalštaba. Ministarka u tehničkom mandatu Aleksandra Sofronijević potvrdila je da je zaključak o raskidu donet u avgustu, a da je formalizacija procesa usledila početkom nedelje 15. novembra.","relevance_tier":"core","source_count":2,"publisher_count":2,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Biznis Kurir, +Kurir"},"documents":[{"title":"EVO ŠTA ĆE BITI S GENERALŠTABOM! Ugovor s kompanijom Džereda Kušnera raskinut, kandidatkinja Studentske liste otkrila kakav je plan","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10162540/planovi-studentske-liste-za-generalstab","publish_date":"2026-11-15","is_new":true},{"title":"Država raskinula ugovor za Generalštab: Srbija ne plaća penale firmi Trampovog zeta","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/nekretnine/10162523/raskid-ugovora-sa-firmom-kusnera-srbija-izbegava-penale","publish_date":"2026-11-15","is_new":true}]},{"id":6367,"level":3,"event_time":"2026-11-14","summary":"Državna revizorska institucija objavila je Izveštaj o reviziji svrsishodnosti poslovanja „Ostvarivanje prava na dečji dodatak“.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+N1"},"documents":[{"title":"U Srbiji bez dečjeg dodatka 84.000 dece koja su u riziku od siromaštva","publisher":"N1","url":"https://n1info.rs/biznis/84000-dece-u-srbiji-bez-decjeg-dodatka-uprkos-riziku-od-siromastva/","publish_date":"2026-11-14","is_new":true}]},{"id":6360,"level":3,"event_time":"2026-11-13","summary":"Ministarstvo trgovine saopštilo je da će cene benzina i evrodizela ostati nepromenjene u narednih sedam dana.","relevance_tier":"supporting","source_count":3,"publisher_count":3,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Biznis Kurir, +Blic, +1 više"},"documents":[{"title":"Vlada Srbije povukla vanredne mere zbog prekida transporta nafte: Iz rezervi na tržište pušteno do 66.000 tona","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/info-biz/10161536/vlada-srbije-omogucila-snabdevanje-naftom-iz-rezervi","publish_date":"2026-11-13","is_new":true},{"title":"VLADA DONELA ODLUKU! NIS dobija naftu iz državnih rezervi zbog oštećenja na JANAF-u","publisher":"Blic","url":"https://www.blic.rs/biznis/vlada-donela-odluku-nis-dobija-naftu-iz-drzavnih-rezervi-zbog-ostecenja-na-janaf-u/qzrchhh","publish_date":"2026-11-13","is_new":true},{"title":"Vlada odobrila NIS-u 66.000 tona nafte iz državnih rezervi zbog problema sa JANAF-om","publisher":"Direktno.rs","url":"https://direktno.rs/vesti/drustvo-i-ekonomija/750324/vlada-srbije-rezerva-66-000-tona-goriva-janaf.html","publish_date":"2026-11-13","is_new":true}]},{"id":6359,"level":1,"event_time":"2026-11-13","summary":"Vlada je usvojila odluku o produženju mere smanjenih akciza na naftne derivate.","relevance_tier":"core","source_count":4,"publisher_count":3,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Biznis Kurir, +Blic, +1 više"},"documents":[{"title":"Vlada Srbije povukla vanredne mere zbog prekida transporta nafte: Iz rezervi na tržište pušteno do 66.000 tona","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/info-biz/10161536/vlada-srbije-omogucila-snabdevanje-naftom-iz-rezervi","publish_date":"2026-11-13","is_new":true},{"title":"VLADA DONELA ODLUKU! NIS dobija naftu iz državnih rezervi zbog oštećenja na JANAF-u","publisher":"Blic","url":"https://www.blic.rs/biznis/vlada-donela-odluku-nis-dobija-naftu-iz-drzavnih-rezervi-zbog-ostecenja-na-janaf-u/qzrchhh","publish_date":"2026-11-13","is_new":true},{"title":"Vlada produžila smanjenje akciza na gorivo","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/novcanik/10160991/vlada-produzila-smanjenje-akciza-na-gorivo","publish_date":"2026-11-13","is_new":true},{"title":"Vlada odobrila NIS-u 66.000 tona nafte iz državnih rezervi zbog problema sa JANAF-om","publisher":"Direktno.rs","url":"https://direktno.rs/vesti/drustvo-i-ekonomija/750324/vlada-srbije-rezerva-66-000-tona-goriva-janaf.html","publish_date":"2026-11-13","is_new":true}]},{"id":6356,"level":1,"event_time":"2026-11-12","summary":"Vlada Republike Srbije u tehničkom mandatu donela je odluku o omogućavanju kompaniji NIS snabdevanja sa do 66.000 tona sirove nafte iz državnih rezervi.","relevance_tier":"core","source_count":13,"publisher_count":12,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+021.rs, +Biznis Kurir, +10 više"},"documents":[{"title":"Vlada produžila smanjenje akciza na gorivo","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/novcanik/10160991/vlada-produzila-smanjenje-akciza-na-gorivo","publish_date":"2026-11-13","is_new":true},{"title":"Vlada Srbije u tehničkom mandatu: Omogućeno snabdevanje NIS-a sirovom naftom iz državnih rezervi","publisher":"Danas","url":"https://www.danas.rs/vesti/ekonomija/nis-nafta-drzavne-rezerve/","publish_date":"2026-11-13","is_new":true},{"title":"Vlada Srbije omogućila snabdijevanje NIS-a sirovom naftom iz državnih rezervi","publisher":"Oslobođenje","url":"https://www.oslobodjenje.ba/biznis/ekonomija/vlada-srbije-omogucila-snabdijevanje-nis-a-sirovom-naftom-iz-drzavnih-rezervi/","publish_date":"2026-11-13","is_new":true},{"title":"Vlada Srbije: Omogućeno snabdevanje NIS-a sirovom naftom iz državnih rezervi","publisher":"N1","url":"https://n1info.rs/biznis/vlada-srbije-omoguceno-snabdevanje-nis-a-sirovom-naftom-iz-drzavnih-rezervi/","publish_date":"2026-11-13","is_new":true},{"title":"Vlada Srbije povukla vanredne mere zbog prekida transporta nafte: Iz rezervi na tržište pušteno do 66.000 tona","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/info-biz/10161536/vlada-srbije-omogucila-snabdevanje-naftom-iz-rezervi","publish_date":"2026-11-13","is_new":true},{"title":"Vlada Srbije pustila 66.000 tona nafte za NIS zbog JANAF","publisher":"Informer","url":"https://informer.rs/drustvo/vesti/1169648/nis-drzavne-rezerve-nafte-janaf","publish_date":"2026-11-13","is_new":true},{"title":"VLADA DONELA ODLUKU! NIS dobija naftu iz državnih rezervi zbog oštećenja na JANAF-u","publisher":"Blic","url":"https://www.blic.rs/biznis/vlada-donela-odluku-nis-dobija-naftu-iz-drzavnih-rezervi-zbog-ostecenja-na-janaf-u/qzrchhh","publish_date":"2026-11-13","is_new":true},{"title":"Vlada u tehničkom mandatu odobrila NIS-u do 66.000 tona nafte iz državnih rezervi","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/politika/6083322/-vlada-u-tehnickom-mandatu-odobrila-nis-u-do-66000-tona-nafte-iz-drzavnih-rezervi.html","publish_date":"2026-11-13","is_new":true},{"title":"Hitna mera posle havarije naftovoda JANAF: Omogućeno snabdevanje NIS-a sirovom naftom iz državnih rezervi","publisher":"Telegraf Biznis","url":"https://biznis.telegraf.rs/info-biz/4432695-hitna-mera-posle-havarije-naftovoda-janaf-omoguceno-snabdevanje-nis-a-sirovom-naftom-iz-drzavnih-rezervi","publish_date":"2026-11-13","is_new":true},{"title":"Vlada Srbije odobrila NIS-u 66.000 tona nafte iz rezervi zbog oštećenja JANAF-a","publisher":"Euronews.rs","url":"https://www.euronews.rs/biznis/biznis-vesti/251983/vlada-srbije-nis-u-66000-tona-nafte-iz-drzavnih-rezervi/vest","publish_date":"2026-11-13","is_new":true},{"title":"Vlada Srbije odobrila NIS-u do 66.000 tona nafte iz državnih rezervi","publisher":"021.rs","url":"https://www.021.rs/info/srbija/461254/vlada-srbije-odobrila-nis-u-do-66000-tona-nafte-iz-drzavnih-rezervi","publish_date":"2026-11-13","is_new":true},{"title":"Vlada odobrila NIS-u 66.000 tona nafte iz državnih rezervi zbog problema sa JANAF-om","publisher":"Direktno.rs","url":"https://direktno.rs/vesti/drustvo-i-ekonomija/750324/vlada-srbije-rezerva-66-000-tona-goriva-janaf.html","publish_date":"2026-11-13","is_new":true},{"title":"Vlada Srbije donela odluku: Omogućeno snabdevanje NIS-a sirovom naftom iz državnih rezervi","publisher":"Objektiv","url":"https://objektiv.rs/vest/1771595/vlada-srbije-donela-odluku-omoguceno-snabdevanje-nis-a-sirovom-naftom-iz-drzavnih-rezervi/","publish_date":"2026-11-13","is_new":true}]},{"id":6352,"level":1,"event_time":"2026-11-11","summary":"Vlada Srbije u tehničkom mandatu usvojila je izveštaj o stanju priprema i aktivnosti za održavanje specijalizovane izložbe Ekspo 2027.","relevance_tier":"core","source_count":2,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+B92"},"documents":[{"title":"Država pritekla u pomoć NIS-u: Stiže nafta","publisher":"B92","url":"https://www.b92.net/biz/srbija/vesti/284770/vlada-srbije-nis-dobija-do-66000-tona-nafte/vest","publish_date":"2026-11-13","is_new":true},{"title":"\"Ne postoji jeftin ruski gas\"","publisher":"B92","url":"https://www.b92.net/biz/svet/vesti/284010/peter-madjar-ne-postoji-jeftin-ruski-gas-cena-se-vezuje-za-berzu-ttf/vest","publish_date":"2026-11-11","is_new":true}]},{"id":6351,"level":1,"event_time":"2026-11-11","summary":"Ministar finansija u tehničkom mandatu Siniša Mali izjavio je da će minimalna zarada od 1. januara biti povećana za 9,2 odsto.","relevance_tier":"core","source_count":2,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+B92"},"documents":[{"title":"Država pritekla u pomoć NIS-u: Stiže nafta","publisher":"B92","url":"https://www.b92.net/biz/srbija/vesti/284770/vlada-srbije-nis-dobija-do-66000-tona-nafte/vest","publish_date":"2026-11-13","is_new":true},{"title":"\"Ne postoji jeftin ruski gas\"","publisher":"B92","url":"https://www.b92.net/biz/svet/vesti/284010/peter-madjar-ne-postoji-jeftin-ruski-gas-cena-se-vezuje-za-berzu-ttf/vest","publish_date":"2026-11-11","is_new":true}]},{"id":6348,"level":3,"event_time":"2026-11-11","summary":"Sergej Lavrov izjavio da se nastavljaju pregovori o daljim isporukama gasa i novom dugoročnom ugovoru sa Srbijom, te da je Rusija posvećena svim postojećim dogovorima.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+tanjug.rs"},"documents":[{"title":"Vulin sa Lavrovom o saradnji Srbije i Rusije; Lavrov: Rusija posvećena svim dogovorima o gasu","publisher":"tanjug.rs","url":"https://www.tanjug.rs/ekonomija/srbija/296978/vulin-sa-lavrovom-o-saradnji-srbije-i-rusije-lavrov-rusija-posvecena-svim-dogovorima-o-gasu/vest","publish_date":"2026-11-11","is_new":true}]},{"id":6347,"level":1,"event_time":"2026-11-11","summary":"Sergej Lavrov i Aleksandar Vulin održali su sastanak u Moskvi.","relevance_tier":"core","source_count":5,"publisher_count":4,"discrepancies":["Novosti navodi ime učesnika sastanka kao 'Ivica Vulin', dok ostali izvori (tanjug.rs, Tanjug Srpske, РТС) tačno navode 'Aleksandar Vulin'."],"diff":{"type":"disputed","label":"Sporno","note":"Zabeležena 1 nova neusaglašenost","discrepancy":"Novosti navodi ime učesnika sastanka kao 'Ivica Vulin', dok ostali izvori (tanjug.rs, Tanjug Srpske, РТС) tačno navode 'Aleksandar Vulin'.","added_discrepancies":["Novosti navodi ime učesnika sastanka kao 'Ivica Vulin', dok ostali izvori (tanjug.rs, Tanjug Srpske, РТС) tačno navode 'Aleksandar Vulin'."]},"documents":[{"title":"Vulin sa Lavrovom o saradnji Srbije i Rusije; Lavrov: Rusija posvećena svim dogovorima o gasu","publisher":"tanjug.rs","url":"https://www.tanjug.rs/ekonomija/srbija/296978/vulin-sa-lavrovom-o-saradnji-srbije-i-rusije-lavrov-rusija-posvecena-svim-dogovorima-o-gasu/vest","publish_date":"2026-11-11","is_new":true},{"title":"Moskva:Sastanak Lavrov","publisher":"Tanjug Srpske","url":"https://tanjug-srpske.com/moskvasastanak-lavrov-vulin/","publish_date":"2026-11-11","is_new":true},{"title":"Председник Надзорног одбора \"Србијагаса\" Александар Вулин са Лавровом у Москви","publisher":"РТС","url":"https://www.rts.rs/vesti/politika/6081109/srbijagas-predsednik-nadzornog-odbora-aleksandar-vulin-sergej-lavrov-moskva.html","publish_date":"2026-11-11","is_new":true},{"title":"Predsednik Nadzornog odbora \"Srbijagasa\" Aleksandar Vulin sa Lavrovom u Moskvi","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/politika/6081109/srbijagas-predsednik-nadzornog-odbora-aleksandar-vulin-sergej-lavrov-moskva.html","publish_date":"2026-11-11","is_new":true},{"title":"VAŽAN SASTANAK U MOSKVI: Lavrov i Vulin razgovarali o gasu, a onda je usledila poruka Beogradu","publisher":"Novosti","url":"https://www.novosti.rs/vesti/politika/1670095/vazan-sastanak-moskvi-lavrov-vulin-razgovarali-gasu-onda-usledila-poruka-beogradu","publish_date":"2026-11-11","is_new":true}]},{"id":6346,"level":3,"event_time":"2026-11-10","summary":"Bivši predsednik Aleksandar Vučić optužio je političke konkurente za širenje panike oko Poštanske štedionice.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+РТС"},"documents":[{"title":"Зашто Поштанска штедионица није и не може да буде Алта банка: Државна и превелика да би пропала","publisher":"РТС","url":"https://oko.rts.rs/ekonomija/5087975/zasto-postanska-stedionica-nije-i-ne-moze-da-bude-alta-banka-drzavna-i-prevelika-da-bi-propala.html","publish_date":"2026-11-13","is_new":true}]},{"id":6336,"level":3,"event_time":"2026-11-09","summary":"Dejan Šoškić, bivši guverner Narodne banke Srbije, gostovao je 9. novembra 2026. godine u emisiji \"Oko\" na Radio-televiziji Srbije, gde je izneo izjave o razlikama između Poštanske štedionice i Alte banke.","relevance_tier":"supporting","source_count":2,"publisher_count":2,"discrepancies":[],"diff":{"type":"enriched","label":"Potvrđeno","note":"sa 1 na 2 izvora (+РТС); periferni u prateći"},"documents":[{"title":"Зашто Поштанска штедионица није и не може да буде Алта банка: Државна и превелика да би пропала","publisher":"РТС","url":"https://oko.rts.rs/ekonomija/5087975/zasto-postanska-stedionica-nije-i-ne-moze-da-bude-alta-banka-drzavna-i-prevelika-da-bi-propala.html","publish_date":"2026-11-13","is_new":true},{"title":"\"Neistine su da će dinar izgubiti vrednost i da neće biti penzija\": Dejan Šoškić o Banci Poštanskoj štedionici","publisher":"Mondo","url":"https://mondo.rs/Info/Politika/a2309063/dejan-soskic-o-banci-postanskoj-stedionici.html","publish_date":"2026-11-09","is_new":false}]},{"id":6326,"level":2,"event_time":"2026-11-06","summary":"Vlada Republike Srbije u tehničkom mandatu usvojila je Zaključak o usvajanju Godišnjeg plana realizacije učešća Vojske Srbije i drugih snaga odbrane u multinacionalnim operacijama za 2026. godinu.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Vlada u tehničkom mandatu usvojila zaključak o učešću Vojske Srbije u mirovnim operacijama","publisher":"Telegraf.rs","url":"https://politika.telegraf.rs/4428277-vlada-u-tehnickom-mandatu-usvojila-zakljucak-o-ucescu-vojske-srbije-u-mirovnim-operacijama","publish_date":"2026-11-06","is_new":false}]},{"id":6325,"level":2,"event_time":"2026-11-06","summary":"Vlada Srbije u tehničkom mandatu izdala je saopštenje u kojem poziva na hitno konstituisanje novog saziva Narodne skupštine i izbor nove vlade.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Vlada Srbije pozvala na hitno konstituisanje Skupštine i izbor nove vlade – nistv.rs","publisher":"nistv.rs","url":"https://nistv.rs/vlada-srbije-pozvala-na-hitno-konstituisanje-skupstine-i-izbor-nove-vlade/","publish_date":"2026-11-06","is_new":false}]},{"id":6323,"level":2,"event_time":"2026-11-05","summary":"Republička izborna komisija usvojila je ukupne rezultate vanrednih izbora za narodne poslanike.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Od danas rok 30 dana za konstitisanje novog saziva Skupštine!","publisher":"Republika.rs","url":"https://www.republika.rs/vesti/politika/782006/konstituisanje-skupstine-rik","publish_date":"2026-11-05","is_new":false}]},{"id":6321,"level":3,"event_time":"2026-11-05","summary":"Profesor Milojko Arsić izjavio je da je verovatnije da će se Srbija osloniti na privremeno finansiranje umesto usvajanja budžeta do 20. decembra.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Šta ako Srbija ne dobije budžet do kraja godine","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/c620rlpj47d2o/lat","publish_date":"2026-11-05","is_new":false}]},{"id":6320,"level":3,"event_time":"2026-11-05","summary":"Ekonomista Dejan Šoškić, kandidat Studentske liste, izjavio je da se budžet ne može tačno predvideti jer timovi još nisu preuzeli vlast.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Šta ako Srbija ne dobije budžet do kraja godine","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/c620rlpj47d2o/lat","publish_date":"2026-11-05","is_new":false}]},{"id":6319,"level":2,"event_time":"2026-11-05","summary":"Ministar finansija Siniša Mali izjavio je da su javne finansije stabilne i da se plate i penzije isplaćuju po planu.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Šta ako Srbija ne dobije budžet do kraja godine","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/c620rlpj47d2o/lat","publish_date":"2026-11-05","is_new":false}]},{"id":6312,"level":3,"event_time":"2026-11-04","summary":"Na konferenciji za novinare Studenske liste razmatrana je situacija u Poštanskoj štedionici.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+РТС"},"documents":[{"title":"Зашто Поштанска штедионица није и не може да буде Алта банка: Државна и превелика да би пропала","publisher":"РТС","url":"https://oko.rts.rs/ekonomija/5087975/zasto-postanska-stedionica-nije-i-ne-moze-da-bude-alta-banka-drzavna-i-prevelika-da-bi-propala.html","publish_date":"2026-11-13","is_new":true}]},{"id":6254,"level":1,"event_time":"2026-10-29","summary":"Vlada Republike Srbije donela je rešenje o razrešenju v. d. sekretara Ministarstva kulture Slavice Jelače, a rešenje je kasnije objavljeno u medijima.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"enriched","label":"Nivo ažuriran","note":"prateći/glavni u glavni"},"documents":[{"title":"Razrešena v. d. sekretara Ministarstva kulture Slavica Jelača","publisher":"Insajder TV","url":"https://insajder.net/drustvo/razresena-v-d-sekretara-ministarstva-kulture-slavica-jelaca","publish_date":"2026-11-06","is_new":false}]},{"id":6245,"level":2,"event_time":"2026-10-29","summary":"Vlada Srbije u tehničkom mandatu produžila je privremeno smanjenje akciza na derivate nafte za 25 odsto do 8. novembra.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Vlada produžila privremeno smanjenje akciza na gorivo: Odluka će važiti do 8. novembra","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/info-biz/10148376/vlada-produzila-privremeno-smanjenje-akciza-na-gorivo","publish_date":"2026-10-30","is_new":false}]},{"id":6244,"level":3,"event_time":"2026-10-29","summary":"Ana Brnabić optužila je predstavnike Studentske liste da izdaju naloge sudovima, tužilaštvima i drugim državnim institucijama, zaobilazeći zakonske procedure i nadležnosti.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Brnabićeva: Plenum ne može da bude iznad Ustava i zakona Srbije","publisher":"Politika","url":"https://www.politika.rs/sr/clanak/797898/brnabiceva-plenum-ne-moze-da-bude-iznad-ustava-i-zakona-srbije","publish_date":"2026-10-29","is_new":false}]},{"id":6243,"level":3,"event_time":"2026-10-29","summary":"Zamenik glavnog ekonomiste Svetske banke Ajhan Kose izjavio je da rast cena energije i poremećaji u trgovini podstiču inflaciju, ugrožavaju snabdevanje hranom i usporavaju privredni rast.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Objavljene crne prognoze: Sprema se nova kriza?","publisher":"B92","url":"https://www.b92.net/biz/svet/vesti/280444/objavljene-crne-prognoze-sprema-se-nova-kriza/vest","publish_date":"2026-10-29","is_new":false}]},{"id":6242,"level":3,"event_time":"2026-10-29","summary":"Svetska banka objavila je revidirane prognoze koje ukazuju na znatno nepovoljniji ekonomski scenario u poređenju sa aprilskim predviđanjima.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Objavljene crne prognoze: Sprema se nova kriza?","publisher":"B92","url":"https://www.b92.net/biz/svet/vesti/280444/objavljene-crne-prognoze-sprema-se-nova-kriza/vest","publish_date":"2026-10-29","is_new":false}]},{"id":6236,"level":2,"event_time":"2026-10-29","summary":"Vlada Republike Srbije u tehničkom mandatu usvojila je na sednici 29. oktobra 2026. godine niz dokumenata, zaključaka, odluka i rešenja iz oblasti evropskih integracija, privrede, finansija, zdravlja, infrastrukture, informisanja i telekomunikacija, uključujući Zaključak o prihvatanju izveštaja o radu Pregovaračkog tima za uključivanje Srbije u evropski režim 'U romingu kao kod kuće'.","relevance_tier":"core","source_count":2,"publisher_count":2,"discrepancies":[],"diff":null,"documents":[{"title":"Vlada u tehničkom mandatu usvojila više dokumenata i izveštaja - većinski ne precizirajući o kojim dokumentima se radi","publisher":"N1","url":"https://n1info.rs/vesti/vlada-srbije-tehnicki-mandat-usvojeni-dokumenti-29-oktobar-2026/","publish_date":"2026-10-29","is_new":false},{"title":"Влада у техничком мандату усвојила низ докумената","publisher":"Politika","url":"https://www.politika.rs/scc/clanak/797896/vlada-u-tehnickom-mandatu-usvojila-niz-dokumenata","publish_date":"2026-10-29","is_new":false}]},{"id":6235,"level":3,"event_time":"2026-10-29","summary":"Vlada Republike Srbije u tehničkom mandatu uputila je saučešće Vladi Kraljevine Španije i njenim građanima povodom teške železničke nesreće u provinciji Toledo.","relevance_tier":"supporting","source_count":2,"publisher_count":2,"discrepancies":[],"diff":null,"documents":[{"title":"Vlada Srbije u tehničkom mandatu uputila saučešće Španiji povodom teške železničke nesreće: \"Uz bratski narod smo\"","publisher":"Euronews.rs","url":"https://www.euronews.rs/srbija/drustvo/249686/vlada-srbije-uputila-saucesce-spaniji-zbog-teske-nesrece/vest","publish_date":"2026-10-29","is_new":false},{"title":"Vlada Srbije u tehničkom mandatu izrazila saučešće Španiji i građanima te zemlje","publisher":"Telegraf.rs","url":"https://politika.telegraf.rs/4423198-vlada-srbije-u-tehnickom-mandatu-izrazila-saucesce-spaniji-i-gradjanima-te-zemlje","publish_date":"2026-10-29","is_new":false}]},{"id":6231,"level":3,"event_time":"2026-10-28","summary":"Evropska komesarka za proširenje Marta Kos izjavila da Srbija neće moći da napreduje na evropskom putu ako ne uvede sankcije Rusiji.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Nebojša Bakarec: Crni bilans lažne Studentske liste za 120 sati!","publisher":"Informer","url":"https://informer.rs/politika/vesti/1165740/nebojsa-bakarec-crni-bilans-blokadera","publish_date":"2026-10-31","is_new":false}]},{"id":6227,"level":3,"event_time":"2026-10-28","summary":"Ivica Dačić, predsednik Socijalističke partije Srbije, predao je potpise podrške birača Republičkoj izbornoj komisiji za kandidaturu za predsedničke izbore.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"\"SRBIJAVODE\": Grupa građana upala u naše prostorije, maltretali direktora i zaposlene","publisher":"Novosti","url":"https://www.novosti.rs/vesti/politika/1665112/srbijavode-grupa-gradjana-upala-nase-prostorije-maltretali-direktora-zaposlene","publish_date":"2026-10-28","is_new":false}]},{"id":6225,"level":3,"event_time":"2026-10-28","summary":"Podizanje nivoa pretnje od terorizma na najviši, crveni stepen na teritoriji Srbije.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Opsadno stanje kod ambasade Izraela; Pripadnici bezbednosnih snaga na nogama; Oglasilo se VJT u Beogradu","publisher":"B92","url":"https://www.b92.net/info/hronika/280084/opsadno-stanje-kod-ambasade-izraela/vest","publish_date":"2026-10-28","is_new":false}]},{"id":6223,"level":1,"event_time":"2026-10-28","summary":"Vlada Republike Srbije pozdravila je javni poziv predstavnika Studentske liste da se uzdrže od nasilja i poštuju državne institucije. Istovremeno, Vlada je pozvala Studentsku listu da doprinese pripremama za konstituisanje Narodne skupštine i formiranje novih organa vlasti.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"enriched","label":"Potvrđeno","note":"Ažurirano u poslednjem spajanju"},"documents":[{"title":"Tehnička Vlada saopštila da tranzicija vlasti mora da bude mirna","publisher":"Savremena politika","url":"https://savremenapolitika.com/tehnicka-vlada-saopstila-da-tranzicija-vlasti-mora-da-bude-mirna/","publish_date":"2026-10-28","is_new":false}]},{"id":6213,"level":3,"event_time":"2026-10-27","summary":"Ksenija Pavlović McAteer, glavna urednica portala The Pavlovic Today, oglasila se povodom najava nove vlasti o kadrovskim rešenjima i dešavanja oko Studentske liste.","relevance_tier":"supporting","source_count":6,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"NOVA PRAVILA ZA PENZIONISANJE OD 1. JANUARA 2027: Oglasio se Pio fond, evo šta se menja","publisher":"Novosti","url":"https://www.novosti.rs/ekonomija/vesti/1669853/nova-pravila-penzionisanje-1-januara-2027-oglasio-pio-fond-evo-sta-menja","publish_date":"2026-11-10","is_new":false},{"title":"ПРЕПЕЛИЦЕ ДОНОСЕ ЗАРАДУ: Од 450 препелица до 10.000 јаја месечно","publisher":"Novosti","url":"https://www.novosti.rs/c/ekonomija/poljoprivreda/1668857/prepelice-donose-zaradu-450-prepelica-10-000-jaja-mesecno","publish_date":"2026-11-07","is_new":false},{"title":"КИЈЕВУ ПРЕТИ ЕНЕРГЕТСКИ КОЛАПС: Кличко открио шта се дешава са кључним објектима","publisher":"Novosti","url":"https://www.novosti.rs/c/ekonomija/vesti/1668271/kijevu-preti-energetski-kolaps-klicko-otkrio-sta-desava-kljucnim-objektima","publish_date":"2026-11-05","is_new":false},{"title":"Тренер Денвера стао у одбрану Николе Јокића: \"Oн је један од најефикаснијих који су играли ову игру....\"","publisher":"Novosti","url":"https://www.novosti.rs/c/sport/kosarka/1667545/najnovije-sportske-vesti-kosarka-nba-nikola-jokic-denver-nagets-mvp-najbolji-dejvid-adelman","publish_date":"2026-11-03","is_new":false},{"title":"НОВА УПУТСТВА ЗА ПЛАЋАЊЕ СТРУЈЕ: Да ли сви морају да промене рачун","publisher":"Novosti","url":"https://www.novosti.rs/c/ekonomija/vesti/1666494/nova-uputstva-placanje-struje-svi-moraju-promene-racun","publish_date":"2026-11-01","is_new":false},{"title":"BEOGRADSKE MENJAČNICE OSTALE BEZ EVRA: Zašto je tokom jučerašnjeg dana bilo nemoguće kupiti tu valutu?","publisher":"Novosti","url":"https://www.novosti.rs/ekonomija/vesti/1664731/beogradske-menjacnice-ostale-bez-evra-zasto-tokom-jucerasnjeg-dana-bilo-nemoguce-kupiti-valutu","publish_date":"2026-10-27","is_new":false}]},{"id":6212,"level":3,"event_time":"2026-10-27","summary":"Kandidat Studentske liste Radomir Saičić i poslanik Aleksandar Baucal optužili su odlazeću vlast i Aleksandra Vučića za zaleđene puteve, na što je odgovorio poslanik SNS Milenko Jovanov.","relevance_tier":"supporting","source_count":3,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"NOVA PRAVILA ZA PENZIONISANJE OD 1. JANUARA 2027: Oglasio se Pio fond, evo šta se menja","publisher":"Novosti","url":"https://www.novosti.rs/ekonomija/vesti/1669853/nova-pravila-penzionisanje-1-januara-2027-oglasio-pio-fond-evo-sta-menja","publish_date":"2026-11-10","is_new":false},{"title":"НОВА УПУТСТВА ЗА ПЛАЋАЊЕ СТРУЈЕ: Да ли сви морају да промене рачун","publisher":"Novosti","url":"https://www.novosti.rs/c/ekonomija/vesti/1666494/nova-uputstva-placanje-struje-svi-moraju-promene-racun","publish_date":"2026-11-01","is_new":false},{"title":"BEOGRADSKE MENJAČNICE OSTALE BEZ EVRA: Zašto je tokom jučerašnjeg dana bilo nemoguće kupiti tu valutu?","publisher":"Novosti","url":"https://www.novosti.rs/ekonomija/vesti/1664731/beogradske-menjacnice-ostale-bez-evra-zasto-tokom-jucerasnjeg-dana-bilo-nemoguce-kupiti-valutu","publish_date":"2026-10-27","is_new":false}]},{"id":6211,"level":2,"event_time":"2026-10-27","summary":"Vlada Republike Srbije u tehničkom mandatu izdala je saopštenje u kojem je osudila svaki oblik nasilja, napade na institucije i privatnu imovinu, kao i pokušaje da se promene sprovode pritiscima nakon izbora. Vlada je istakla da se vlast ne može preuzeti mimo procedure i da odluke o imenovanjima i razrešenjima mogu donositi isključivo nadležni organi u skladu sa zakonom.","relevance_tier":"core","source_count":3,"publisher_count":3,"discrepancies":[],"diff":null,"documents":[{"title":"Tehnička Vlada saopštila da tranzicija vlasti mora da bude mirna","publisher":"Savremena politika","url":"https://savremenapolitika.com/tehnicka-vlada-saopstila-da-tranzicija-vlasti-mora-da-bude-mirna/","publish_date":"2026-10-28","is_new":false},{"title":"Vlada Srbije u tehničkom mandatu: Vlast se ne može preuzeti mimo procedure","publisher":"N1","url":"https://n1info.rs/vesti/vlada-srbije-u-tehnickom-mandatu-vlast-se-ne-moze-preuzeti-mimo-procedure/","publish_date":"2026-10-27","is_new":false},{"title":"Vlada u tehničkom mandatu osudila svaki oblik nasilja: Studentska lista pozvana da doprinese mirnoj primopredaji vlasti","publisher":"Euronews.rs","url":"https://www.euronews.rs/srbija/politika/249432/vlada-srbije-osudila-nasilje-posle-parlamentarnih-izbora/vest","publish_date":"2026-10-27","is_new":false}]},{"id":6209,"level":3,"event_time":"2026-10-26","summary":"Šef Delegacije Evropske unije u Srbiji Andreas fon Bekerat osudio je upad u Informer i pozvao na suzdržanost od nasilja.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Nebojša Bakarec: Crni bilans lažne Studentske liste za 120 sati!","publisher":"Informer","url":"https://informer.rs/politika/vesti/1165740/nebojsa-bakarec-crni-bilans-blokadera","publish_date":"2026-10-31","is_new":false}]},{"id":6208,"level":3,"event_time":"2026-10-26","summary":"Pripadnici Studentske liste okupili su se ispred televizije Pink, ali je policija sprečila nasilje i uništavanje imovine.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Nebojša Bakarec: Crni bilans lažne Studentske liste za 120 sati!","publisher":"Informer","url":"https://informer.rs/politika/vesti/1165740/nebojsa-bakarec-crni-bilans-blokadera","publish_date":"2026-10-31","is_new":false}]},{"id":6207,"level":3,"event_time":"2026-10-26","summary":"Grupa od oko 50 pripadnika Studentske liste upala je u prostorije privatne televizije Informer, gde su maltretirali zaposlene i uništili opremu, dok je policija neadekvatno reagovala.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Nebojša Bakarec: Crni bilans lažne Studentske liste za 120 sati!","publisher":"Informer","url":"https://informer.rs/politika/vesti/1165740/nebojsa-bakarec-crni-bilans-blokadera","publish_date":"2026-10-31","is_new":false}]},{"id":6204,"level":3,"event_time":"2026-10-26","summary":"Ministar finansija Siniša Mali potvrdio je da će minimalna zarada od 1. januara biti povećana za 9,2 odsto.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Evro ojačao","publisher":"B92","url":"https://www.b92.net/biz/svet/vesti/279607/evro-ojacao/vest","publish_date":"2026-10-26","is_new":false}]},{"id":6202,"level":2,"event_time":"2026-10-26","summary":"U Srbiji je uspostavljena situacija u kojoj Ana Brnabić obavlja funkcije predsednice raspuštene skupštine i vršiteljke dužnosti predsednice, dok Đuro Macut predsedava Vladom u tehničkom mandatu.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Poluge vlasti u Srbiji u tehničkom mandatu: Ko može koliko","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/cv5yng3z6l2wo/lat","publish_date":"2026-10-26","is_new":false}]},{"id":6201,"level":3,"event_time":"2026-10-26","summary":"Očekuje se da Republička izborna komisija (RIK) primi zbirne izveštaje lokalnih izbornih organa i da počne proces objavljivanja zvaničnih rezultata.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Kada se konstituiše Skupština Srbije, a kada se formira nova vlada posle izbora","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/cje36k3k6w2no/lat","publish_date":"2026-10-26","is_new":false}]},{"id":6200,"level":3,"event_time":"2026-10-25","summary":"Održani su vanredni parlamentarni izbori na kojima je učestvovalo 18 izbornih lista.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Od danas rok 30 dana za konstitisanje novog saziva Skupštine!","publisher":"Republika.rs","url":"https://www.republika.rs/vesti/politika/782006/konstituisanje-skupstine-rik","publish_date":"2026-11-05","is_new":false}]},{"id":6198,"level":3,"event_time":"2026-10-25","summary":"Vlada Srbije u tehničkom mandatu usvojila je izveštaj o stanju priprema za održavanje EXPO 2027.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Evro ojačao","publisher":"B92","url":"https://www.b92.net/biz/svet/vesti/279607/evro-ojacao/vest","publish_date":"2026-10-26","is_new":false}]},{"id":6197,"level":3,"event_time":"2026-10-25","summary":"Aleksandar Vučić je u štabu SNS-a priznao poraz na izborima.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Poluge vlasti u Srbiji u tehničkom mandatu: Ko može koliko","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/cv5yng3z6l2wo/lat","publish_date":"2026-10-26","is_new":false}]},{"id":6196,"level":1,"event_time":"2026-10-25","summary":"Održani su vanredni parlamentarni izbori u Srbiji na kojima je Studentska lista osvojila 52,65 odsto glasova, a koalicija SNS-a 39,22 odsto.","relevance_tier":"core","source_count":8,"publisher_count":6,"discrepancies":["Euronews.rs navodi da je Studentska lista osvojila 52,68 odsto glasova, dok BBC i sažetak navode 52,65 odsto."],"diff":null,"documents":[{"title":"TRAGEDIJA KOJA JE PROMENILA SRBIJU: Dve godine od nesreće u Novom Sadu","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10149732/godisnjica-pada-nadstresnice-u-novom-sadu","publish_date":"2026-11-01","is_new":false},{"title":"Da li su u Srbiji mogući predsednički izbori ako postoji samo jedan kandidat? Evo šta kaže zakon","publisher":"Mondo","url":"https://mondo.rs/Info/Politika/a2304848/da-li-su-u-srbiji-moguci-predsednicki-izbori-ako-postoji-samo-jedan-kandidat.html","publish_date":"2026-11-01","is_new":false},{"title":"Nebojša Bakarec: Crni bilans lažne Studentske liste za 120 sati!","publisher":"Informer","url":"https://informer.rs/politika/vesti/1165740/nebojsa-bakarec-crni-bilans-blokadera","publish_date":"2026-10-31","is_new":false},{"title":"Vlada u tehničkom mandatu osudila svaki oblik nasilja: Studentska lista pozvana da doprinese mirnoj primopredaji vlasti","publisher":"Euronews.rs","url":"https://www.euronews.rs/srbija/politika/249432/vlada-srbije-osudila-nasilje-posle-parlamentarnih-izbora/vest","publish_date":"2026-10-27","is_new":false},{"title":"Od izbornog rezultata do nove Vlade: Precizna ustavna mapa puta za Studentsku listu","publisher":"Telegraf.rs","url":"https://politika.telegraf.rs/4421659-od-izbornog-rezultata-do-nove-vlade-precizna-ustavna-mapa-puta-za-studentsku-listu","publish_date":"2026-10-26","is_new":false},{"title":"Kada se konstituiše Skupština Srbije, a kada se formira nova vlada posle izbora","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/cje36k3k6w2no/lat","publish_date":"2026-10-26","is_new":false},{"title":"Poluge vlasti u Srbiji u tehničkom mandatu: Ko može koliko","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/cv5yng3z6l2wo/lat","publish_date":"2026-10-26","is_new":false},{"title":"Kada će Srbija dobiti novu Vladu? Ovo su rokovi i šta se dešava ako budu probijeni","publisher":"Mondo","url":"https://mondo.rs/Info/Politika/a2301956/kada-ce-srbija-dobiti-novu-vladu-i-koji-su-zakonski-rokovi.html","publish_date":"2026-10-26","is_new":false}]},{"id":6188,"level":3,"event_time":"2026-10-05","summary":"Ana Brnabić, vršiteljka dužnosti predsednice Srbije, izjavila da će raspisati predsedničke izbore u skladu sa Ustavom.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Da li su u Srbiji mogući predsednički izbori ako postoji samo jedan kandidat? Evo šta kaže zakon","publisher":"Mondo","url":"https://mondo.rs/Info/Politika/a2304848/da-li-su-u-srbiji-moguci-predsednicki-izbori-ako-postoji-samo-jedan-kandidat.html","publish_date":"2026-11-01","is_new":false}]},{"id":6187,"level":3,"event_time":"2026-10-01","summary":"Novi iznosi novčane socijalne pomoći u Srbiji stupili su na snagu.","relevance_tier":"supporting","source_count":2,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"NBS OBJAVILA NOVI KURS: Evro blago stabilan, dinar slabiji prema dolaru","publisher":"Novosti","url":"https://www.novosti.rs/ekonomija/vesti/1669735/nbs-objavila-novi-kurs-evro-blago-stabilan-dinar-slabiji-prema-dolaru","publish_date":"2026-11-10","is_new":false},{"title":"PIO FOND OBJAVIO: Detaljan raspored penzija za oktobar","publisher":"Novosti","url":"https://www.novosti.rs/ekonomija/vesti/1664708/pio-fond-objavio-detaljan-raspored-penzija-oktobar","publish_date":"2026-10-27","is_new":false}]},{"id":6182,"level":2,"event_time":"2026-09-27","summary":"Aleksandar Vučić podneo je ostavku na funkciju predsednika Srbije.","relevance_tier":"core","source_count":4,"publisher_count":3,"discrepancies":[],"diff":null,"documents":[{"title":"TRAGEDIJA KOJA JE PROMENILA SRBIJU: Dve godine od nesreće u Novom Sadu","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10149732/godisnjica-pada-nadstresnice-u-novom-sadu","publish_date":"2026-11-01","is_new":false},{"title":"Da li su u Srbiji mogući predsednički izbori ako postoji samo jedan kandidat? Evo šta kaže zakon","publisher":"Mondo","url":"https://mondo.rs/Info/Politika/a2304848/da-li-su-u-srbiji-moguci-predsednicki-izbori-ako-postoji-samo-jedan-kandidat.html","publish_date":"2026-11-01","is_new":false},{"title":"Kada se konstituiše Skupština Srbije, a kada se formira nova vlada posle izbora","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/cje36k3k6w2no/lat","publish_date":"2026-10-26","is_new":false},{"title":"Poluge vlasti u Srbiji u tehničkom mandatu: Ko može koliko","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/cv5yng3z6l2wo/lat","publish_date":"2026-10-26","is_new":false}]},{"id":6180,"level":2,"event_time":"2026-09-09","summary":"Aleksandar Vučić raspisao je vanredne parlamentarne izbore.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"TRAGEDIJA KOJA JE PROMENILA SRBIJU: Dve godine od nesreće u Novom Sadu","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10149732/godisnjica-pada-nadstresnice-u-novom-sadu","publish_date":"2026-11-01","is_new":false}]},{"id":6176,"level":1,"event_time":"2026-08","summary":"Vlada Srbije donela je zaključak o raskidanju ugovora sa kompanijom Džareda Kušnera (Atlantic Incubation Partners LLC) o gradnji na mestu Generalštaba.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Kurir"},"documents":[{"title":"EVO ŠTA ĆE BITI S GENERALŠTABOM! Ugovor s kompanijom Džereda Kušnera raskinut, kandidatkinja Studentske liste otkrila kakav je plan","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10162540/planovi-studentske-liste-za-generalstab","publish_date":"2026-11-15","is_new":true}]},{"id":6170,"level":1,"event_time":"2026-04-01","summary":"Vlada Republike Srbije povećala je cenzus za ostvarivanje prava na dečji dodatak na 18.000 dinara.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+N1"},"documents":[{"title":"U Srbiji bez dečjeg dodatka 84.000 dece koja su u riziku od siromaštva","publisher":"N1","url":"https://n1info.rs/biznis/84000-dece-u-srbiji-bez-decjeg-dodatka-uprkos-riziku-od-siromastva/","publish_date":"2026-11-14","is_new":true}]},{"id":6161,"level":2,"event_time":"2026","summary":"Vlada Ane Brnabić formirana je više od 120 dana nakon održavanja izbora, čime je postavljen novi rekord u vremenu formiranja izvršne vlasti.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"Kada se konstituiše Skupština Srbije, a kada se formira nova vlada posle izbora","publisher":"BBC","url":"https://www.bbc.com/serbian/articles/cje36k3k6w2no/lat","publish_date":"2026-10-26","is_new":false}]},{"id":6160,"level":3,"event_time":"2025-12-15","summary":"Optuženi su pred Specijalnim sudom negirali krivicu.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Biznis Kurir"},"documents":[{"title":"Država raskinula ugovor za Generalštab: Srbija ne plaća penale firmi Trampovog zeta","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/nekretnine/10162523/raskid-ugovora-sa-firmom-kusnera-srbija-izbegava-penale","publish_date":"2026-11-15","is_new":true}]},{"id":6159,"level":1,"event_time":"2025-12-15","summary":"Tužilaštvo za organizovani kriminal podnelo je optužni predlog protiv četiri funkcionera Ministarstva kulture, uključujući ministra Nikolu Selakovića, sekretarke Slavice Jelače, Gorana Vasića i Aleksandra Ivanovića, zbog sumnje na zloupotrebu službenog položaja i falsifikovanje.","relevance_tier":"core","source_count":3,"publisher_count":2,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Biznis Kurir, +РТС"},"documents":[{"title":"Država raskinula ugovor za Generalštab: Srbija ne plaća penale firmi Trampovog zeta","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/nekretnine/10162523/raskid-ugovora-sa-firmom-kusnera-srbija-izbegava-penale","publish_date":"2026-11-15","is_new":true},{"title":"Битка за Генералштаб – раскид са Кушнером није крај, спорни закони остају","publisher":"РТС","url":"https://www.rts.rs/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true},{"title":"Bitka za Generalštab – raskid sa Kušnerom nije kraj, sporni zakoni ostaju","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true}]},{"id":6158,"level":3,"event_time":"2025-12","summary":"Председник Србије Александар Вучић изразио је жаљење због одустајања инвеститора од пројекта.","relevance_tier":"supporting","source_count":2,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+РТС"},"documents":[{"title":"Битка за Генералштаб – раскид са Кушнером није крај, спорни закони остају","publisher":"РТС","url":"https://www.rts.rs/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true},{"title":"Bitka za Generalštab – raskid sa Kušnerom nije kraj, sporni zakoni ostaju","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true}]},{"id":6157,"level":3,"event_time":"2025-12","summary":"Kompanija „Afiniti partners“ i Jared Kushner saopštili su da se povlače iz projekta izgradnje stambeno-poslovnog kompleksa na lokaciji Generalštaba u Beogradu.","relevance_tier":"supporting","source_count":3,"publisher_count":2,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Kurir, +РТС"},"documents":[{"title":"EVO ŠTA ĆE BITI S GENERALŠTABOM! Ugovor s kompanijom Džereda Kušnera raskinut, kandidatkinja Studentske liste otkrila kakav je plan","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10162540/planovi-studentske-liste-za-generalstab","publish_date":"2026-11-15","is_new":true},{"title":"Битка за Генералштаб – раскид са Кушнером није крај, спорни закони остају","publisher":"РТС","url":"https://www.rts.rs/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true},{"title":"Bitka za Generalštab – raskid sa Kušnerom nije kraj, sporni zakoni ostaju","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true}]},{"id":6156,"level":1,"event_time":"2025-11-14","summary":"Vlada Srbije razmatrala je mehanizam otkupa državnih hartija od vrednosti od Poštanske štedionice.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Danas"},"documents":[{"title":"Predsednik IO Poštanske štedionice: Banka je stabilna, država kao vlasnik uvek može da je dokapitalizuje","publisher":"Danas","url":"https://www.danas.rs/vesti/ekonomija/postanska-stedionica-stabilna/","publish_date":"2026-11-14","is_new":true}]},{"id":6154,"level":3,"event_time":"2025-11","summary":"Usvojena je leks specijalnost za Generalštab, čime je ponovo eskalirao javni odjek.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Biznis Kurir"},"documents":[{"title":"Država raskinula ugovor za Generalštab: Srbija ne plaća penale firmi Trampovog zeta","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/nekretnine/10162523/raskid-ugovora-sa-firmom-kusnera-srbija-izbegava-penale","publish_date":"2026-11-15","is_new":true}]},{"id":6141,"level":3,"event_time":"2025-05","summary":"Vršilac dužnosti direktora Republičkog zavoda za zaštitu spomenika Goran Vasić priznao je na saslušanju da je falsifikovao dokument.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Biznis Kurir"},"documents":[{"title":"Država raskinula ugovor za Generalštab: Srbija ne plaća penale firmi Trampovog zeta","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/nekretnine/10162523/raskid-ugovora-sa-firmom-kusnera-srbija-izbegava-penale","publish_date":"2026-11-15","is_new":true}]},{"id":6138,"level":2,"event_time":"2025-04-16","summary":"Formirana je Vlada Republike Srbije izborom Đura Macuta za predsednika Vlade.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"TRAGEDIJA KOJA JE PROMENILA SRBIJU: Dve godine od nesreće u Novom Sadu","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10149732/godisnjica-pada-nadstresnice-u-novom-sadu","publish_date":"2026-11-01","is_new":false}]},{"id":6136,"level":3,"event_time":"2025-03-24","summary":"Javni odjek oko spora oko Generalštaba kulminirao je na godišnjicu početka NATO bombardovanja.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Biznis Kurir"},"documents":[{"title":"Država raskinula ugovor za Generalštab: Srbija ne plaća penale firmi Trampovog zeta","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/nekretnine/10162523/raskid-ugovora-sa-firmom-kusnera-srbija-izbegava-penale","publish_date":"2026-11-15","is_new":true}]},{"id":6135,"level":3,"event_time":"2025-03-24","summary":"Одржан је протест студената и грађана против укидања статуса културног добра.","relevance_tier":"supporting","source_count":2,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+РТС"},"documents":[{"title":"Битка за Генералштаб – раскид са Кушнером није крај, спорни закони остају","publisher":"РТС","url":"https://www.rts.rs/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true},{"title":"Bitka za Generalštab – raskid sa Kušnerom nije kraj, sporni zakoni ostaju","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true}]},{"id":6130,"level":2,"event_time":"2025-01-28","summary":"Premijer Srbije Miloš Vučević podneo je neopozivu ostavku.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"TRAGEDIJA KOJA JE PROMENILA SRBIJU: Dve godine od nesreće u Novom Sadu","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10149732/godisnjica-pada-nadstresnice-u-novom-sadu","publish_date":"2026-11-01","is_new":false}]},{"id":6122,"level":3,"event_time":"2024-12-12","summary":"Vlada je počela da objavljuje kompletnu dokumentaciju o rekonstrukciji Železničke stanice Novi Sad na svom sajtu.","relevance_tier":"supporting","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"TRAGEDIJA KOJA JE PROMENILA SRBIJU: Dve godine od nesreće u Novom Sadu","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10149732/godisnjica-pada-nadstresnice-u-novom-sadu","publish_date":"2026-11-01","is_new":false}]},{"id":6118,"level":2,"event_time":"2024-11-20","summary":"Ministar Tomislav Momirović i v.d. direktorka AD \"Infrastruktura železnice Srbije\" Jelena Tanasković podneli su ostavke.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"TRAGEDIJA KOJA JE PROMENILA SRBIJU: Dve godine od nesreće u Novom Sadu","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10149732/godisnjica-pada-nadstresnice-u-novom-sadu","publish_date":"2026-11-01","is_new":false}]},{"id":6116,"level":2,"event_time":"2024-11-05","summary":"Goran Vesić podneo je ostavku na mesto ministra građevine, a u Novom Sadu održan je prvi veći protest.","relevance_tier":"core","source_count":1,"publisher_count":1,"discrepancies":[],"diff":null,"documents":[{"title":"TRAGEDIJA KOJA JE PROMENILA SRBIJU: Dve godine od nesreće u Novom Sadu","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10149732/godisnjica-pada-nadstresnice-u-novom-sadu","publish_date":"2026-11-01","is_new":false}]},{"id":6111,"level":1,"event_time":"2024-11","summary":"Vlada Republike Srbije donela je odluku o ukidanju statusa kulturnog dobra zgrade Generalštaba.","relevance_tier":"core","source_count":3,"publisher_count":2,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Biznis Kurir, +РТС"},"documents":[{"title":"Država raskinula ugovor za Generalštab: Srbija ne plaća penale firmi Trampovog zeta","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/nekretnine/10162523/raskid-ugovora-sa-firmom-kusnera-srbija-izbegava-penale","publish_date":"2026-11-15","is_new":true},{"title":"Битка за Генералштаб – раскид са Кушнером није крај, спорни закони остају","publisher":"РТС","url":"https://www.rts.rs/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true},{"title":"Bitka za Generalštab – raskid sa Kušnerom nije kraj, sporni zakoni ostaju","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true}]},{"id":6107,"level":1,"event_time":"2024-05","summary":"Vlada Republike Srbije odobrila je projekat za izgradnju luksuznog kompleksa (hotela, kockarnice i stambenih jedinica) na lokaciji Generalštaba, a ugovor je potpisao tadašnji ministar građevinarstva Goran Vesić sa firmom Atlantic Incubation Partners LLC, koja je povezana sa Džaredom Kušnerom.","relevance_tier":"core","source_count":4,"publisher_count":3,"discrepancies":["Kurir navodi da je gradnja najavljena od strane Džareda Kušnera, dok Biznis Kurir i RTS navode da je ugovor potpisao ministar Goran Vesić sa firmom Atlantic Incubation Partners LLC."],"diff":{"type":"disputed","label":"Sporno","note":"Zabeležena 1 nova neusaglašenost","discrepancy":"Kurir navodi da je gradnja najavljena od strane Džareda Kušnera, dok Biznis Kurir i RTS navode da je ugovor potpisao ministar Goran Vesić sa firmom Atlantic Incubation Partners LLC.","added_discrepancies":["Kurir navodi da je gradnja najavljena od strane Džareda Kušnera, dok Biznis Kurir i RTS navode da je ugovor potpisao ministar Goran Vesić sa firmom Atlantic Incubation Partners LLC."]},"documents":[{"title":"EVO ŠTA ĆE BITI S GENERALŠTABOM! Ugovor s kompanijom Džereda Kušnera raskinut, kandidatkinja Studentske liste otkrila kakav je plan","publisher":"Kurir","url":"https://www.kurir.rs/vesti/politika/10162540/planovi-studentske-liste-za-generalstab","publish_date":"2026-11-15","is_new":true},{"title":"Država raskinula ugovor za Generalštab: Srbija ne plaća penale firmi Trampovog zeta","publisher":"Biznis Kurir","url":"https://biznis.kurir.rs/nekretnine/10162523/raskid-ugovora-sa-firmom-kusnera-srbija-izbegava-penale","publish_date":"2026-11-15","is_new":true},{"title":"Битка за Генералштаб – раскид са Кушнером није крај, спорни закони остају","publisher":"РТС","url":"https://www.rts.rs/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true},{"title":"Bitka za Generalštab – raskid sa Kušnerom nije kraj, sporni zakoni ostaju","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true}]},{"id":6099,"level":3,"event_time":"2023","summary":"Srbija je usvojila Program prilagođavanja na izmenjene klimatske uslove za period 2023–2030, sa Akcionim planom za period 2024–2026.","relevance_tier":"supporting","source_count":2,"publisher_count":2,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+Danas, +EUpravo zato"},"documents":[{"title":"Meteorološkinja: Problemi u RHMZ neće biti rešeni samo hapšenjem nekadašnjeg direktora","publisher":"Danas","url":"https://www.danas.rs/vesti/drustvo/meteoroloskinja-rhmz-hapsenje-reforma/","publish_date":"2026-11-15","is_new":true},{"title":"Šta nam govori hapšenje direktora RHMZ-a? Kako je ova ključna institucija degradirana i može li ponovo stati na noge?","publisher":"EUpravo zato","url":"https://eupravozato.mondo.rs/politika-prosirenja/javna-administracija/a22277/hapsenje-direktora-rhmz-a-kako-je-vazna-institucija-degradirana-i-moze-li-se-oporaviti.html","publish_date":"2026-11-13","is_new":true}]},{"id":6071,"level":3,"event_time":"2012","summary":"Institucije su više puta pokušavale da ukinu status kulturnog dobra zgrade Generalštaba.","relevance_tier":"supporting","source_count":2,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+РТС"},"documents":[{"title":"Битка за Генералштаб – раскид са Кушнером није крај, спорни закони остају","publisher":"РТС","url":"https://www.rts.rs/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true},{"title":"Bitka za Generalštab – raskid sa Kušnerom nije kraj, sporni zakoni ostaju","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true}]},{"id":6067,"level":3,"event_time":"2005","summary":"Влада Републике Србије донела је одлуку којом је зграду Генералштаба прогласила за културно добро.","relevance_tier":"supporting","source_count":2,"publisher_count":1,"discrepancies":[],"diff":{"type":"added","label":"Novo","note":"+РТС"},"documents":[{"title":"Битка за Генералштаб – раскид са Кушнером није крај, спорни закони остају","publisher":"РТС","url":"https://www.rts.rs/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true},{"title":"Bitka za Generalštab – raskid sa Kušnerom nije kraj, sporni zakoni ostaju","publisher":"РТС","url":"https://www.rts.rs/lat/vesti/drustvo/6083738/generalstab-kusner-raskid-ugovora.html","publish_date":"2026-11-14","is_new":true}]}];
+    const I18N = {"locale":"sr","date_style":"sr","months":["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","dec"],"unknown_date":"Nepoznato","latest_update":"Poslednje ažuriranje","shift_level_labels":{"none":"Bez značajnih promena","minor_update":"Manje ažuriranje","corroboration":"Potvrda","contradiction":"Kontradikcija","narrative_reversal":"Preokret narativa","baseline":"Početni snimak"},"category_labels":{"new_development":"Novi razvoj","corroborated":"Potvrđeno","disputed":"Sporno","status_change":"Promena statusa"},"no_matching_sources":"Nema odgovarajućih izvora","all_sources":"Svi izvori","selected_count":"Izabrano: {n}","sources_label":"Izvori","sources_count_label":"Izvori ({n})","sources_colon":"Izvori:","remove_source_filter":"Ukloni filter {name}","clear":"Obriši","initial_timeline":"Početna vremenska linija","events_count":{"one":"{n} događaj","few":"{n} događaja","many":"{n} događaja"},"baseline_label":"Početni snimak","canonical_snapshot":"Snimak vremenske linije","no_diff_recorded":"Za ovu temu još uvek nije zabeležena nijedna promena između ažuriranja.","docs_count":{"one":"{n} dokument","few":"{n} dokumenta","many":"{n} dokumenata"},"docs_added_total":"+{added} dok. ({total})","latest_update_summary":"Pregled poslednjeg ažuriranja","baseline_established":"Uspostavljena početna vremenska linija","baseline_status":"Početno prikupljanje dokumenata je završeno. Naredna ažuriranja će ovde isticati promene između pokretanja.","deterministic_diff_summary":"Statistički pregled promena","no_narrative_summary":"Za ovo ažuriranje nije generisan narativni pregled promena.","stat_added":"dodato","stat_enriched":"dopunjeno","stat_merged":"spojeno","stat_split":"podeljeno","stat_removed":"uklonjeno","stat_discrepancy":{"one":"neusaglašenost","few":"neusaglašenosti","many":"neusaglašenosti"},"stat_unchanged":"nepromenjeno","jump_to_event":"Idi na događaj od {time}","reveal_hidden_event":"Prikaži skriveni događaj od {time}","empty_level_filtered":"Nema odgovarajućih događaja na ovom nivou detalja ({total} ukupno).","show_all_matching":"Prikaži sve odgovarajuće događaje ({total})","clear_source_filter":"Ukloni filter izvora","empty_source_filtered":"Nema događaja koji odgovaraju izabranim izvorima.","empty_changed":"Nema izmenjenih događaja u ovom ažuriranju.","empty_discrepancies":"Nema događaja sa neusaglašenostima izvora.","empty_topic":"Nema dostupnih događaja za ovu temu.","more_events":{"one":"još {n} događaj","few":"još {n} događaja","many":"još {n} događaja"},"note_prefix":"Napomena:","discrepancy_heading":{"one":"Neusaglašenost izvora","few":"Neusaglašenosti izvora","many":"Neusaglašenosti izvora"},"new_discrepancy_tag":"Novo","source_count":{"one":"{n} izvor","few":"{n} izvora","many":"{n} izvora"},"source_fallback":"Izvor","new_source_tag":"Novi izvor","extra_corroborating":{"one":"+ {n} dodatni potvrđujući izvor","few":"+ {n} dodatna potvrđujuća izvora","many":"+ {n} dodatnih potvrđujućih izvora"},"from_sources_suffix":{"one":" iz {n} izvora","few":" iz {n} izvora","many":" iz {n} izvora"},"latest_update_lower":"poslednjem ažuriranju","status_changed":{"one":"Prikazan {visible} izmenjen događaj ({period}){suffix}","few":"Prikazana {visible} izmenjena događaja ({period}){suffix}","many":"Prikazano {visible} izmenjenih događaja ({period}){suffix}"},"status_discrepancies":{"one":"Prikazan {visible} događaj sa neusaglašenostima{suffix}","few":"Prikazana {visible} događaja sa neusaglašenostima{suffix}","many":"Prikazano {visible} događaja sa neusaglašenostima{suffix}"},"show_full_timeline":"Prikaži celu vremensku liniju","status_key":"Prikazani ključni događaji ({count} od {total}{suffix})","show_all_core":"Prikaži sve glavne događaje","show_supporting":"Prikaži prateće događaje","status_core":"Prikazani glavni događaji ({count} od {total}{suffix})","status_matching":{"one":"Prikazan {total} odgovarajući događaj{suffix}","few":"Prikazana {total} odgovarajuća događaja{suffix}","many":"Prikazano {total} odgovarajućih događaja{suffix}"},"status_all_canonical":{"one":"Prikazan {total} događaj","few":"Prikazana sva {total} događaja","many":"Prikazano svih {total} događaja"},"expand_all":"Proširi sve","collapse_all":"Skupi sve","history_baseline_status":{"one":"Početna vremenska linija uspostavljena na osnovu {n} izvornog dokumenta.","few":"Početna vremenska linija uspostavljena na osnovu {n} izvorna dokumenta.","many":"Početna vremenska linija uspostavljena na osnovu {n} izvornih dokumenata."},"history_docs_indexed":"Indeksirano dok.: {n}","history_docs_added_total":"+{added} dok. (ukupno {total})","history_changes_aria":"Promene zabeležene u periodu {period}"};
+
+    const EVENTS_BY_ID = new Map(EVENTS.map(ev => [ev.id, ev]));
+    const CITED_EVENT_IDS = new Set();
+    if (DIFF_SUMMARY && Array.isArray(DIFF_SUMMARY.shifts)) {
+      DIFF_SUMMARY.shifts.forEach(shift => {
+        if (Array.isArray(shift.cited_event_ids)) {
+          shift.cited_event_ids.forEach(id => CITED_EVENT_IDS.add(id));
+        }
+      });
+    }
+
+    const DIFF_COLORS = {
+      added: "#38BDF8",
+      enriched: "#2DD4BF",
+      disputed: "#FBBF24"
+    };
+
+    const CATEGORY_COLORS = {
+      new_development: "#38BDF8",
+      corroborated: "#2DD4BF",
+      status_change: "#2DD4BF",
+      disputed: "#FBBF24"
+    };
+
+    const SHIFT_LEVEL_LABELS = I18N.shift_level_labels;
+    const CATEGORY_LABELS = I18N.category_labels;
+
+    function fmt(template, vars = {}) {
+      return String(template).replace(/\{(\w+)\}/g, (_, key) => (
+        Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : `{${key}}`
+      ));
+    }
+
+    function pluralCategory(count) {
+      const n = Math.abs(Math.trunc(Number(count) || 0));
+      if (I18N.locale === "sr") {
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return "one";
+        if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) return "few";
+        return "many";
+      }
+      return n === 1 ? "one" : "many";
+    }
+
+    function fmtPlural(forms, count, vars = {}) {
+      const cat = pluralCategory(count);
+      const tmpl = forms[cat] || forms.many || forms.one || "{n}";
+      return fmt(tmpl, { n: count, ...vars });
+    }
+
+    function formatDisplayTime(raw) {
+      const str = String(raw ?? "");
+      if (str.trim().toLowerCase() === "unknown") return I18N.unknown_date;
+      return str;
+    }
+
+    let detailLevel = 1;
+    let changedOnly = false;
+    let discrepanciesOnly = false;
+    const openSourcesIds = new Set();
+    const collapsedDiscrepancyIds = new Set();
+    const openHistoryIndices = new Set();
+    const selectedSources = new Set();
+    let sourcePopoverOpen = false;
+    let sourceSearchQuery = "";
+    let activeShiftIndex = null;
+    let activeEventId = null;
+    let connectorFrame = null;
+
+    const ALL_SOURCES = (() => {
+      const counts = new Map();
+      EVENTS.forEach(ev => {
+        const seen = new Set();
+        const docs = Array.isArray(ev.documents) ? ev.documents : [];
+        docs.forEach(doc => {
+          const pub = typeof doc.publisher === "string" ? doc.publisher.trim() : "";
+          if (pub && !seen.has(pub)) {
+            seen.add(pub);
+            counts.set(pub, (counts.get(pub) || 0) + 1);
+          }
+        });
+      });
+      return Array.from(counts.entries())
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name));
+    })();
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function safeHref(url) {
+      if (typeof url !== "string") return "#";
+      const trimmed = url.trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : "#";
+    }
+
+    function formatShortDate(raw) {
+      if (typeof raw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+        const [, m, d] = raw.split("-").map(Number);
+        if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+          const months = I18N.months;
+          return I18N.date_style === "sr"
+            ? `${d}. ${months[m - 1]}`
+            : `${months[m - 1]} ${d}`;
+        }
+      }
+      return formatDisplayTime(raw);
+    }
+
+    function formatDateWindow(minDate, maxDate, fallbackDate) {
+      const start = minDate || fallbackDate;
+      const end = maxDate || start;
+      if (!start) return I18N.latest_update;
+      const months = I18N.months;
+      const parse = (iso) => {
+        if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+        const [y, m, d] = iso.split("-").map(Number);
+        if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+        const label = I18N.date_style === "sr"
+          ? `${d}. ${months[m - 1]}`
+          : `${months[m - 1]} ${d}`;
+        return { y, m, d, label };
+      };
+      const s = parse(start);
+      const e = parse(end);
+      if (!s || !e) return start === end ? String(start) : `${start} – ${end}`;
+      if (I18N.date_style === "sr") {
+        if (start === end) return `${s.d}. ${months[s.m - 1]} ${s.y}.`;
+        if (s.y === e.y && s.m === e.m) return `${s.d}–${e.d}. ${months[s.m - 1]} ${s.y}.`;
+        if (s.y === e.y) return `${s.label} – ${e.label} ${s.y}.`;
+        return `${s.label} ${s.y}. – ${e.label} ${e.y}.`;
+      }
+      if (start === end) return `${s.label}, ${s.y}`;
+      if (s.y === e.y && s.m === e.m) return `${s.label}–${e.d}, ${s.y}`;
+      if (s.y === e.y) return `${s.label} – ${e.label}, ${s.y}`;
+      return `${s.label}, ${s.y} – ${e.label}, ${e.y}`;
+    }
+
+    function getEventDiscrepancies(ev) {
+      const seen = new Set();
+      const list = [];
+      const addItem = (raw) => {
+        const clean = typeof raw === "string" ? raw.trim() : "";
+        if (clean && !seen.has(clean)) {
+          seen.add(clean);
+          list.push(clean);
+        }
+      };
+      if (Array.isArray(ev.discrepancies)) {
+        ev.discrepancies.forEach(addItem);
+      }
+      if (ev.diff) {
+        if (Array.isArray(ev.diff.added_discrepancies)) {
+          ev.diff.added_discrepancies.forEach(addItem);
+        } else if (ev.diff.discrepancy) {
+          addItem(ev.diff.discrepancy);
+        }
+      }
+      return list;
+    }
+
+    function hasDiscrepancies(ev) {
+      return getEventDiscrepancies(ev).length > 0;
+    }
+
+    function matchesSourceFilter(ev) {
+      if (selectedSources.size === 0) return true;
+      const docs = Array.isArray(ev.documents) ? ev.documents : [];
+      return docs.some(doc => {
+        const pub = typeof doc.publisher === "string" ? doc.publisher.trim() : "";
+        return pub && selectedSources.has(pub);
+      });
+    }
+
+    function stepUpDetailLevel() {
+      const keyCount = EVENTS.filter(e => matchesSourceFilter(e) && e.level <= 1).length;
+      const coreCount = EVENTS.filter(e => matchesSourceFilter(e) && e.level <= 2).length;
+      if (detailLevel === 1 && coreCount === keyCount) {
+        detailLevel = 3;
+      } else {
+        detailLevel = Math.min(3, detailLevel + 1);
+      }
+    }
+
+    function isEventVisible(ev) {
+      let baseVisible;
+      if (changedOnly) {
+        baseVisible = ev.diff !== null;
+      } else if (discrepanciesOnly) {
+        baseVisible = hasDiscrepancies(ev);
+      } else {
+        baseVisible = ev.level <= detailLevel;
+      }
+      return baseVisible && matchesSourceFilter(ev);
+    }
+
+    function setSourcePopoverOpen(nextOpen) {
+      sourcePopoverOpen = nextOpen;
+      const btn = document.getElementById("source-filter-btn");
+      const popover = document.getElementById("source-popover");
+      btn.setAttribute("aria-expanded", String(sourcePopoverOpen));
+      popover.hidden = !sourcePopoverOpen;
+      if (sourcePopoverOpen) {
+        renderSourceFilterOptions();
+        const input = document.getElementById("source-search-input");
+        if (input && !document.getElementById("source-search-wrap").hidden) {
+          input.focus();
+        }
+      }
+    }
+
+    function renderSourceFilterOptions() {
+      const listEl = document.getElementById("source-options");
+      const searchWrap = document.getElementById("source-search-wrap");
+      const summaryEl = document.getElementById("source-selection-summary");
+      const clearBtn = document.getElementById("source-clear-btn");
+
+      searchWrap.hidden = ALL_SOURCES.length < 6;
+
+      const query = sourceSearchQuery.trim().toLowerCase();
+      const filtered = query
+        ? ALL_SOURCES.filter(s => s.name.toLowerCase().includes(query))
+        : ALL_SOURCES;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<li class="source-options-empty">${escapeHtml(I18N.no_matching_sources)}</li>`;
+      } else {
+        listEl.innerHTML = filtered.map(src => {
+          const checked = selectedSources.has(src.name);
+          return `
+            <li>
+              <label class="source-option-label">
+                <span class="source-option-left">
+                  <input
+                    type="checkbox"
+                    class="source-checkbox"
+                    data-source-name="${escapeHtml(src.name)}"
+                    ${checked ? "checked" : ""}
+                  />
+                  <span class="source-option-name" title="${escapeHtml(src.name)}">${escapeHtml(src.name)}</span>
+                </span>
+                <span class="source-option-count">${src.count}</span>
+              </label>
+            </li>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".source-checkbox").forEach(input => {
+          input.addEventListener("change", () => {
+            const name = input.getAttribute("data-source-name");
+            if (input.checked) {
+              selectedSources.add(name);
+            } else {
+              selectedSources.delete(name);
+            }
+            renderAll();
+          });
+        });
+      }
+
+      if (selectedSources.size === 0) {
+        summaryEl.textContent = I18N.all_sources;
+        clearBtn.disabled = true;
+      } else {
+        summaryEl.textContent = fmt(I18N.selected_count, { n: selectedSources.size });
+        clearBtn.disabled = false;
+      }
+    }
+
+    function renderSourceFilterControls() {
+      const filterRoot = document.getElementById("source-filter");
+      const btn = document.getElementById("source-filter-btn");
+      const labelEl = document.getElementById("source-filter-label");
+      const barEl = document.getElementById("active-source-bar");
+
+      if (ALL_SOURCES.length === 0) {
+        filterRoot.hidden = true;
+        barEl.hidden = true;
+        return;
+      }
+
+      filterRoot.hidden = false;
+      const count = selectedSources.size;
+      btn.classList.toggle("has-selection", count > 0);
+      labelEl.textContent = count > 0 ? fmt(I18N.sources_count_label, { n: count }) : I18N.sources_label;
+
+      if (sourcePopoverOpen) {
+        renderSourceFilterOptions();
+      }
+
+      if (count === 0) {
+        barEl.hidden = true;
+        barEl.innerHTML = "";
+        return;
+      }
+
+      const orderedSelected = ALL_SOURCES
+        .map(s => s.name)
+        .filter(name => selectedSources.has(name));
+
+      barEl.hidden = false;
+      barEl.innerHTML = `
+        <span class="active-source-label">${escapeHtml(I18N.sources_colon)}</span>
+        ${orderedSelected.map(name => `
+          <button
+            type="button"
+            class="source-chip"
+            data-remove-source="${escapeHtml(name)}"
+            title="${escapeHtml(fmt(I18N.remove_source_filter, { name }))}"
+          >
+            <span>${escapeHtml(name)}</span>
+            <span class="source-chip-remove" aria-hidden="true">×</span>
+          </button>
+        `).join("")}
+        <button type="button" class="active-source-clear" id="active-source-clear">${escapeHtml(I18N.clear)}</button>
+      `;
+
+      barEl.querySelectorAll(".source-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          selectedSources.delete(chip.getAttribute("data-remove-source"));
+          renderAll();
+        });
+      });
+
+      const clearBarBtn = document.getElementById("active-source-clear");
+      if (clearBarBtn) {
+        clearBarBtn.addEventListener("click", () => {
+          selectedSources.clear();
+          renderAll();
+        });
+      }
+    }
+
+    function updateLevelCounts() {
+      const matching = EVENTS.filter(matchesSourceFilter);
+      const keyCount = matching.filter(e => e.level <= 1).length;
+      const coreCount = matching.filter(e => e.level <= 2).length;
+      const allCount = matching.length;
+      const changedCount = matching.filter(e => e.diff !== null).length;
+      const totalChangedCount = EVENTS.filter(e => e.diff !== null).length;
+      const discrepancyCount = matching.filter(hasDiscrepancies).length;
+      const totalDiscrepancyCount = EVENTS.filter(hasDiscrepancies).length;
+
+      document.getElementById("count-level-1").textContent = String(keyCount);
+      document.getElementById("count-level-2").textContent = String(coreCount);
+      document.getElementById("count-level-3").textContent = String(allCount);
+      document.getElementById("changed-count").textContent = String(changedCount);
+      document.getElementById("changed-only-btn").hidden = !changedOnly && totalChangedCount === 0;
+      document.getElementById("discrepancies-count").textContent = String(discrepancyCount);
+      document.getElementById("discrepancies-only-btn").hidden = !discrepanciesOnly && totalDiscrepancyCount === 0;
+    }
+
+    function renderBriefing() {
+      const periodEl = document.getElementById("run-period");
+      const corpusEl = document.getElementById("run-corpus");
+      const pill = document.getElementById("shift-level-pill");
+      const headingEl = document.getElementById("briefing-heading");
+      const statusEl = document.getElementById("briefing-status");
+      const statsEl = document.getElementById("diff-stats");
+      const shiftsEl = document.getElementById("shifts-list");
+
+      if (!RUN_META) {
+        periodEl.textContent = I18N.initial_timeline;
+        corpusEl.textContent = fmtPlural(I18N.events_count, EVENTS.length);
+        pill.textContent = I18N.baseline_label;
+        pill.setAttribute("data-level", "baseline");
+        headingEl.textContent = I18N.canonical_snapshot;
+        statusEl.textContent = I18N.no_diff_recorded;
+        statsEl.hidden = true;
+        shiftsEl.hidden = true;
+        shiftsEl.innerHTML = "";
+        return;
+      }
+
+      const periodLabel = formatDateWindow(
+        RUN_META.min_publish_date,
+        RUN_META.max_publish_date,
+        RUN_META.merged_at
+      );
+      periodEl.textContent = periodLabel;
+      corpusEl.textContent = RUN_META.is_baseline
+        ? fmtPlural(I18N.docs_count, RUN_META.doc_count || 0)
+        : fmt(I18N.docs_added_total, { added: RUN_META.added_doc_count || 0, total: RUN_META.doc_count || 0 });
+
+      const hasSummary = Boolean(DIFF_SUMMARY && typeof DIFF_SUMMARY === "object");
+      const shiftLevel = hasSummary
+        ? (DIFF_SUMMARY.shift_level || "none")
+        : (RUN_META.is_baseline ? "baseline" : "none");
+
+      pill.textContent = (hasSummary && DIFF_SUMMARY.shift_level_label)
+        || SHIFT_LEVEL_LABELS[shiftLevel]
+        || shiftLevel;
+      pill.setAttribute("data-level", shiftLevel);
+
+      if (hasSummary) {
+        headingEl.textContent = DIFF_SUMMARY.headline || I18N.latest_update_summary;
+        statusEl.textContent = DIFF_SUMMARY.current_status || "";
+      } else if (RUN_META.is_baseline) {
+        headingEl.textContent = I18N.baseline_established;
+        statusEl.textContent = I18N.baseline_status;
+      } else {
+        headingEl.textContent = I18N.deterministic_diff_summary;
+        statusEl.textContent = I18N.no_narrative_summary;
+      }
+
+      // Deterministic diff stats strip
+      const statItems = [
+        { label: I18N.stat_added, value: RUN_META.added_count || 0, prefix: "+", tone: (RUN_META.added_count || 0) > 0 ? "added" : "neutral", always: true },
+        { label: I18N.stat_enriched, value: RUN_META.enriched_count || 0, prefix: "+", tone: (RUN_META.enriched_count || 0) > 0 ? "enriched" : "neutral", always: true },
+        { label: I18N.stat_merged, value: RUN_META.merged_count || 0, prefix: "", tone: (RUN_META.merged_count || 0) > 0 ? "enriched" : "neutral", always: false },
+        { label: I18N.stat_split, value: RUN_META.split_count || 0, prefix: "", tone: "neutral", always: false },
+        { label: I18N.stat_removed, value: RUN_META.removed_count || 0, prefix: "-", tone: "neutral", always: false },
+        { label: fmtPlural(I18N.stat_discrepancy, RUN_META.new_discrepancy_count || 0), value: RUN_META.new_discrepancy_count || 0, prefix: "+", tone: (RUN_META.new_discrepancy_count || 0) > 0 ? "disputed" : "neutral", always: (RUN_META.new_discrepancy_count || 0) > 0 },
+        { label: I18N.stat_unchanged, value: RUN_META.unchanged_count || 0, prefix: "", tone: "neutral", always: true }
+      ].filter(s => s.always || s.value > 0);
+
+      statsEl.hidden = false;
+      statsEl.innerHTML = statItems.map(s => {
+        const displayVal = s.value > 0 && s.prefix ? `${s.prefix}${s.value}` : String(s.value);
+        return `
+          <span class="diff-stat" data-tone="${s.tone}">
+            <span class="diff-stat-val">${displayVal}</span>
+            <span>${escapeHtml(s.label)}</span>
+          </span>
+        `;
+      }).join("");
+
+      const shifts = (hasSummary && Array.isArray(DIFF_SUMMARY.shifts)) ? DIFF_SUMMARY.shifts : [];
+      if (shifts.length === 0) {
+        shiftsEl.hidden = true;
+        shiftsEl.innerHTML = "";
+        return;
+      }
+
+      shiftsEl.hidden = false;
+      shiftsEl.innerHTML = shifts.map((shift, idx) => {
+        const citedIds = Array.isArray(shift.cited_event_ids) ? shift.cited_event_ids : [];
+        const cites = citedIds
+          .map(id => {
+            const ev = EVENTS_BY_ID.get(id);
+            if (!ev) return "";
+            const visible = isEventVisible(ev);
+            const hiddenClass = visible ? "" : "is-hidden-target";
+            const titleText = visible
+              ? fmt(I18N.jump_to_event, { time: formatDisplayTime(ev.event_time) })
+              : fmt(I18N.reveal_hidden_event, { time: formatDisplayTime(ev.event_time) });
+            return `<button type="button" class="cite-btn ${hiddenClass}" data-jump-id="${id}" title="${escapeHtml(titleText)}">${escapeHtml(formatShortDate(ev.event_time))}</button>`;
+          })
+          .join("");
+
+        const cat = shift.category || "new_development";
+        const catLabel = shift.category_label || CATEGORY_LABELS[cat] || cat;
+
+        return `
+          <li class="shift-item" data-shift-index="${idx}">
+            <span class="shift-anchor" data-shift-anchor="${idx}"></span>
+            <div class="shift-header">
+              <span class="shift-tag" data-category="${escapeHtml(cat)}">
+                <span class="shift-tag-dot" aria-hidden="true"></span>
+                ${escapeHtml(catLabel)}
+              </span>
+              <span class="shift-citations">${cites}</span>
+            </div>
+            <p class="shift-title">${escapeHtml(shift.title || "")}</p>
+            <p class="shift-summary">${escapeHtml(shift.summary || "")}</p>
+          </li>
+        `;
+      }).join("");
+
+      shiftsEl.querySelectorAll(".cite-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          jumpToEvent(Number(btn.getAttribute("data-jump-id")));
+        });
+      });
+
+      shiftsEl.querySelectorAll(".shift-item").forEach(item => {
+        const idx = Number(item.getAttribute("data-shift-index"));
+        item.addEventListener("mouseenter", () => {
+          activeShiftIndex = idx;
+          activeEventId = null;
+          applyConnectorHighlight();
+        });
+        item.addEventListener("mouseleave", () => {
+          activeShiftIndex = null;
+          applyConnectorHighlight();
+        });
+      });
+    }
+
+    function jumpToEvent(eventId) {
+      const ev = EVENTS_BY_ID.get(eventId);
+      if (!ev) return;
+
+      let changed = false;
+      if (selectedSources.size > 0 && !matchesSourceFilter(ev)) {
+        selectedSources.clear();
+        changed = true;
+      }
+      if (!changedOnly && !discrepanciesOnly && ev.level > detailLevel) {
+        detailLevel = ev.level;
+        changed = true;
+      } else if (changedOnly && !ev.diff) {
+        changedOnly = false;
+        detailLevel = Math.max(detailLevel, ev.level);
+        changed = true;
+      } else if (discrepanciesOnly && !hasDiscrepancies(ev)) {
+        discrepanciesOnly = false;
+        detailLevel = Math.max(detailLevel, ev.level);
+        changed = true;
+      }
+
+      if (changed) {
+        renderAll();
+      }
+
+      const row = document.getElementById(`event-${eventId}`);
+      if (!row) return;
+
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      row.classList.remove("is-pulsed");
+      void row.offsetWidth;
+      row.classList.add("is-pulsed");
+    }
+
+    function renderTimeline() {
+      const listEl = document.getElementById("timeline-list");
+      const statusEl = document.getElementById("timeline-status");
+      const expandBtn = document.getElementById("footer-expand-btn");
+
+      const isSpecialFilter = changedOnly || discrepanciesOnly;
+
+      document.querySelectorAll(".level-btn").forEach(btn => {
+        const lvl = Number(btn.getAttribute("data-level"));
+        btn.setAttribute("aria-pressed", String(!isSpecialFilter && lvl === detailLevel));
+      });
+      document.getElementById("changed-only-btn").setAttribute("aria-pressed", String(changedOnly));
+      document.getElementById("discrepancies-only-btn").setAttribute("aria-pressed", String(discrepanciesOnly));
+
+      const items = [];
+      let hiddenCount = 0;
+      let visibleCount = 0;
+
+      for (const ev of EVENTS) {
+        if (isEventVisible(ev)) {
+          if (!isSpecialFilter && hiddenCount > 0) {
+            items.push({ type: "gap", count: hiddenCount });
+            hiddenCount = 0;
+          }
+          items.push({ type: "event", event: ev });
+          visibleCount++;
+        } else if (!isSpecialFilter && matchesSourceFilter(ev)) {
+          hiddenCount++;
+        }
+      }
+      if (!isSpecialFilter && hiddenCount > 0 && visibleCount > 0) {
+        items.push({ type: "gap", count: hiddenCount });
+      }
+
+      const sourceFiltered = selectedSources.size > 0;
+      const matchingEvents = EVENTS.filter(matchesSourceFilter);
+      const totalMatchingSources = matchingEvents.length;
+
+      listEl.classList.toggle("is-empty", visibleCount === 0);
+
+      if (visibleCount === 0) {
+        if (sourceFiltered && totalMatchingSources > 0) {
+          listEl.innerHTML = `
+            <li class="empty-state">
+              <div>${escapeHtml(fmt(I18N.empty_level_filtered, { total: totalMatchingSources }))}</div>
+              <div class="empty-state-actions">
+                <button type="button" class="footer-expand-btn" data-empty-action="show-all-levels">${escapeHtml(fmt(I18N.show_all_matching, { total: totalMatchingSources }))}</button>
+                <button type="button" class="footer-expand-btn" data-empty-action="clear-sources">${escapeHtml(I18N.clear_source_filter)}</button>
+              </div>
+            </li>
+          `;
+        } else if (sourceFiltered) {
+          listEl.innerHTML = `
+            <li class="empty-state">
+              <div>${escapeHtml(I18N.empty_source_filtered)}</div>
+              <div class="empty-state-actions">
+                <button type="button" class="footer-expand-btn" data-empty-action="clear-sources">${escapeHtml(I18N.clear_source_filter)}</button>
+              </div>
+            </li>
+          `;
+        } else if (discrepanciesOnly) {
+          listEl.innerHTML = `<li class="empty-state">${escapeHtml(I18N.empty_discrepancies)}</li>`;
+        } else {
+          listEl.innerHTML = `<li class="empty-state">${escapeHtml(changedOnly ? I18N.empty_changed : I18N.empty_topic)}</li>`;
+        }
+      } else {
+        listEl.innerHTML = items.map(item => {
+          if (item.type === "gap") {
+            const label = fmtPlural(I18N.more_events, item.count);
+            return `
+              <li class="gap-row">
+                <span></span>
+                <div class="row-rail"></div>
+                <button type="button" class="gap-btn">+ ${escapeHtml(label)}</button>
+              </li>
+            `;
+          }
+
+          const ev = item.event;
+          const isChanged = ev.diff !== null;
+          const isCited = CITED_EVENT_IDS.has(ev.id);
+          const isSupporting = ev.relevance_tier === "supporting";
+          const isOpen = openSourcesIds.has(ev.id);
+
+          const rowClasses = [
+            "timeline-row",
+            isChanged ? "is-changed" : "is-unchanged",
+            isCited ? "is-cited" : "",
+            isSupporting ? "is-supporting" : "is-core"
+          ].filter(Boolean).join(" ");
+
+          const diffAttr = isChanged ? `data-diff="${escapeHtml(ev.diff.type)}"` : "";
+
+          const diffHeader = isChanged
+            ? `
+              <div class="event-meta-top">
+                <span class="diff-label">${escapeHtml(ev.diff.label)}</span>
+                ${ev.diff.note ? `<span class="diff-note">${escapeHtml(ev.diff.note)}</span>` : ""}
+              </div>
+            `
+            : "";
+
+          const discrepancies = getEventDiscrepancies(ev);
+          const newDiscrepancySet = new Set(
+            ev.diff && Array.isArray(ev.diff.added_discrepancies)
+              ? ev.diff.added_discrepancies.map(s => String(s).trim())
+              : (ev.diff && ev.diff.discrepancy ? [String(ev.diff.discrepancy).trim()] : [])
+          );
+          const isDiscrepanciesOpen = !collapsedDiscrepancyIds.has(ev.id);
+          const discrepancyTitle = fmtPlural(I18N.discrepancy_heading, discrepancies.length);
+          const discrepancyCountHtml = discrepancies.length > 1
+            ? `<span class="discrepancies-count">${discrepancies.length}</span>`
+            : "";
+
+          const discrepancyHtml = discrepancies.length > 0
+            ? `
+              <div class="event-discrepancies">
+                <button
+                  type="button"
+                  class="discrepancies-header"
+                  data-discrepancies-id="${ev.id}"
+                  aria-expanded="${isDiscrepanciesOpen}"
+                  aria-controls="discrepancies-${ev.id}"
+                >
+                  <span class="discrepancies-title-group">
+                    <span class="discrepancies-dot" aria-hidden="true"></span>
+                    <span class="discrepancies-title">${escapeHtml(discrepancyTitle)}</span>
+                    ${discrepancyCountHtml}
+                  </span>
+                  <svg class="discrepancies-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M4.25 2.5L7.75 6L4.25 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <ul class="discrepancies-list" id="discrepancies-${ev.id}" ${isDiscrepanciesOpen ? "" : "hidden"}>
+                  ${discrepancies.map(text => `
+                    <li class="discrepancy-item">
+                      ${escapeHtml(text)}${newDiscrepancySet.has(text) ? `<span class="discrepancy-new-tag">${escapeHtml(I18N.new_discrepancy_tag)}</span>` : ""}
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+            `
+            : "";
+
+          const sourceLabel = fmtPlural(I18N.source_count, ev.source_count);
+
+          const docs = Array.isArray(ev.documents) ? ev.documents : [];
+          const docsHtml = docs.map(doc => {
+            const pub = typeof doc.publisher === "string" ? doc.publisher.trim() : "";
+            const isMatched = sourceFiltered && pub && selectedSources.has(pub);
+            return `
+            <a class="source-link ${isMatched ? "is-matched-source" : ""}" href="${escapeHtml(safeHref(doc.url))}" target="_blank" rel="noopener noreferrer">
+              <span class="source-title">${escapeHtml(doc.title || doc.url || I18N.source_fallback)}</span>
+              <span class="source-meta">
+                ${doc.publisher ? `<span>${escapeHtml(doc.publisher)}</span>` : ""}
+                ${doc.publish_date ? `<span>${escapeHtml(doc.publish_date)}</span>` : ""}
+                ${doc.is_new ? `<span class="source-new-tag">${escapeHtml(I18N.new_source_tag)}</span>` : ""}
+              </span>
+            </a>
+          `;
+          }).join("");
+
+          const extraSources = ev.source_count > docs.length
+            ? `<div class="sources-extra">${escapeHtml(fmtPlural(I18N.extra_corroborating, ev.source_count - docs.length))}</div>`
+            : "";
+
+          return `
+            <li id="event-${ev.id}" data-event-id="${ev.id}" class="${rowClasses}" ${diffAttr}>
+              <time class="row-date" datetime="${escapeHtml(ev.event_time)}">${escapeHtml(formatDisplayTime(ev.event_time))}</time>
+              <div class="row-rail">
+                <span class="row-tick" aria-hidden="true"></span>
+              </div>
+              <article class="event-body">
+                ${(isChanged || isCited) ? `<span class="event-anchor" data-event-anchor="${ev.id}"></span>` : ""}
+                ${diffHeader}
+                <p class="event-summary">${escapeHtml(ev.summary)}</p>
+                ${discrepancyHtml}
+                <div class="event-footer">
+                  <button type="button" class="sources-btn" data-sources-id="${ev.id}" aria-expanded="${isOpen}">
+                    <svg class="sources-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M4.25 2.5L7.75 6L4.25 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>${escapeHtml(sourceLabel)}</span>
+                  </button>
+                </div>
+                <div class="sources-drawer" ${isOpen ? "" : "hidden"}>
+                  ${docsHtml}
+                  ${extraSources}
+                </div>
+              </article>
+            </li>
+          `;
+        }).join("");
+      }
+
+      const keyCount = matchingEvents.filter(e => e.level <= 1).length;
+      const coreCount = matchingEvents.filter(e => e.level <= 2).length;
+      const allCount = totalMatchingSources;
+      const sourceSuffix = sourceFiltered
+        ? fmtPlural(I18N.from_sources_suffix, selectedSources.size)
+        : "";
+
+      if (changedOnly) {
+        const periodLabel = RUN_META
+          ? formatDateWindow(RUN_META.min_publish_date, RUN_META.max_publish_date, RUN_META.merged_at)
+          : I18N.latest_update_lower;
+        statusEl.textContent = fmtPlural(I18N.status_changed, visibleCount, { visible: visibleCount, period: periodLabel, suffix: sourceSuffix });
+        expandBtn.textContent = I18N.show_full_timeline;
+        expandBtn.hidden = false;
+      } else if (discrepanciesOnly) {
+        statusEl.textContent = fmtPlural(I18N.status_discrepancies, visibleCount, { visible: visibleCount, suffix: sourceSuffix });
+        expandBtn.textContent = I18N.show_full_timeline;
+        expandBtn.hidden = false;
+      } else if (detailLevel === 1 && allCount > keyCount) {
+        statusEl.textContent = fmt(I18N.status_key, { count: keyCount, total: allCount, suffix: sourceSuffix });
+        expandBtn.textContent = coreCount > keyCount ? I18N.show_all_core : I18N.show_supporting;
+        expandBtn.hidden = false;
+      } else if (detailLevel === 2 && allCount > coreCount) {
+        statusEl.textContent = fmt(I18N.status_core, { count: coreCount, total: allCount, suffix: sourceSuffix });
+        expandBtn.textContent = I18N.show_supporting;
+        expandBtn.hidden = false;
+      } else {
+        statusEl.textContent = sourceFiltered
+          ? fmtPlural(I18N.status_matching, allCount, { total: allCount, suffix: sourceSuffix })
+          : fmtPlural(I18N.status_all_canonical, allCount, { total: allCount });
+        expandBtn.hidden = true;
+      }
+
+      listEl.querySelectorAll("[data-empty-action]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const action = btn.getAttribute("data-empty-action");
+          if (action === "show-all-levels") {
+            changedOnly = false;
+            discrepanciesOnly = false;
+            detailLevel = 3;
+          } else if (action === "clear-sources") {
+            selectedSources.clear();
+          }
+          renderAll();
+        });
+      });
+
+      listEl.querySelectorAll(".gap-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stepUpDetailLevel();
+          renderAll();
+        });
+      });
+
+      listEl.querySelectorAll(".discrepancies-header").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-discrepancies-id"));
+          if (collapsedDiscrepancyIds.has(id)) {
+            collapsedDiscrepancyIds.delete(id);
+          } else {
+            collapsedDiscrepancyIds.add(id);
+          }
+          renderTimeline();
+          scheduleConnectors();
+        });
+      });
+
+      listEl.querySelectorAll(".sources-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-sources-id"));
+          if (openSourcesIds.has(id)) {
+            openSourcesIds.delete(id);
+          } else {
+            openSourcesIds.add(id);
+          }
+          renderTimeline();
+          scheduleConnectors();
+        });
+      });
+
+      listEl.querySelectorAll(".timeline-row.is-changed, .timeline-row.is-cited").forEach(row => {
+        const evId = Number(row.getAttribute("data-event-id"));
+        row.addEventListener("mouseenter", () => {
+          activeEventId = evId;
+          activeShiftIndex = null;
+          applyConnectorHighlight();
+        });
+        row.addEventListener("mouseleave", () => {
+          activeEventId = null;
+          applyConnectorHighlight();
+        });
+      });
+    }
+
+    function drawConnectors() {
+      const svg = document.getElementById("connectors-svg");
+      const workspace = document.getElementById("workspace");
+      if (!svg || !workspace) return;
+
+      if (window.innerWidth < 960 || !DIFF_SUMMARY || !Array.isArray(DIFF_SUMMARY.shifts)) {
+        svg.innerHTML = "";
+        return;
+      }
+
+      const wsRect = workspace.getBoundingClientRect();
+      const parts = [];
+
+      DIFF_SUMMARY.shifts.forEach((shift, shiftIdx) => {
+        const shiftAnchor = workspace.querySelector(`[data-shift-anchor="${shiftIdx}"]`);
+        if (!shiftAnchor) return;
+        const sRect = shiftAnchor.getBoundingClientRect();
+        const x1 = sRect.left - wsRect.left;
+        const y1 = sRect.top - wsRect.top;
+
+        const citedIds = Array.isArray(shift.cited_event_ids) ? shift.cited_event_ids : [];
+        citedIds.forEach(eventId => {
+          const eventAnchor = workspace.querySelector(`[data-event-anchor="${eventId}"]`);
+          if (!eventAnchor) return;
+
+          const eRect = eventAnchor.getBoundingClientRect();
+          const x2 = eRect.left - wsRect.left;
+          const y2 = eRect.top - wsRect.top;
+
+          const ev = EVENTS_BY_ID.get(eventId);
+          const color = (ev && ev.diff && DIFF_COLORS[ev.diff.type])
+            || CATEGORY_COLORS[shift.category]
+            || "#38BDF8";
+
+          const dx = Math.max(24, Math.abs(x1 - x2) * 0.52);
+          const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 - dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 + dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+
+          parts.push(`
+            <path class="connector-path" data-shift="${shiftIdx}" data-event="${eventId}" d="${d}" stroke="${color}" />
+            <circle class="connector-dot" data-shift="${shiftIdx}" data-event="${eventId}" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3" fill="${color}" />
+            <circle class="connector-dot" data-shift="${shiftIdx}" data-event="${eventId}" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3" fill="${color}" />
+          `);
+        });
+      });
+
+      svg.innerHTML = parts.join("");
+      applyConnectorHighlight();
+    }
+
+    function applyConnectorHighlight() {
+      const hasActive = activeShiftIndex !== null || activeEventId !== null;
+      const linkedEventIds = new Set();
+      const linkedShiftIndices = new Set();
+
+      document.querySelectorAll("#connectors-svg .connector-path, #connectors-svg .connector-dot").forEach(el => {
+        const sIdx = Number(el.getAttribute("data-shift"));
+        const eId = Number(el.getAttribute("data-event"));
+        const matches = (activeShiftIndex !== null && sIdx === activeShiftIndex)
+          || (activeEventId !== null && eId === activeEventId);
+
+        el.classList.toggle("is-active", hasActive && matches);
+        el.classList.toggle("is-dimmed", hasActive && !matches);
+
+        if (hasActive && matches) {
+          linkedEventIds.add(eId);
+          linkedShiftIndices.add(sIdx);
+        }
+      });
+
+      document.querySelectorAll(".timeline-row.is-changed, .timeline-row.is-cited").forEach(row => {
+        const id = Number(row.getAttribute("data-event-id"));
+        row.classList.toggle("is-linked-hover", linkedEventIds.has(id));
+      });
+
+      document.querySelectorAll(".shift-item").forEach(item => {
+        const idx = Number(item.getAttribute("data-shift-index"));
+        item.classList.toggle("is-linked-hover", linkedShiftIndices.has(idx));
+      });
+    }
+
+    function scheduleConnectors() {
+      if (connectorFrame !== null) return;
+      connectorFrame = requestAnimationFrame(() => {
+        connectorFrame = null;
+        drawConnectors();
+      });
+    }
+
+    function renderPreviousSummaries() {
+      const sectionEl = document.getElementById("history-section");
+      const listEl = document.getElementById("history-list");
+      const countEl = document.getElementById("history-count");
+      const toggleAllBtn = document.getElementById("history-toggle-all");
+
+      if (!Array.isArray(PREVIOUS_SUMMARIES) || PREVIOUS_SUMMARIES.length === 0) {
+        sectionEl.hidden = true;
+        listEl.innerHTML = "";
+        return;
+      }
+
+      sectionEl.hidden = false;
+      countEl.textContent = String(PREVIOUS_SUMMARIES.length);
+
+      const allOpen = openHistoryIndices.size === PREVIOUS_SUMMARIES.length;
+      toggleAllBtn.textContent = allOpen ? I18N.collapse_all : I18N.expand_all;
+
+      listEl.innerHTML = PREVIOUS_SUMMARIES.map((entry, idx) => {
+        const meta = (entry && entry.run_meta) || {};
+        const summary = (entry && entry.diff_summary && typeof entry.diff_summary === "object")
+          ? entry.diff_summary
+          : null;
+        const isOpen = openHistoryIndices.has(idx);
+
+        const periodLabel = formatDateWindow(
+          meta.min_publish_date,
+          meta.max_publish_date,
+          meta.merged_at
+        );
+
+        const shiftLevel = summary
+          ? (summary.shift_level || "none")
+          : (meta.is_baseline ? "baseline" : "none");
+        const shiftLevelLabel = (summary && summary.shift_level_label)
+          || SHIFT_LEVEL_LABELS[shiftLevel]
+          || shiftLevel;
+
+        const headline = (summary && summary.headline)
+          ? summary.headline
+          : (meta.is_baseline ? I18N.baseline_established : I18N.deterministic_diff_summary);
+
+        const status = (summary && summary.current_status)
+          ? summary.current_status
+          : (meta.is_baseline
+              ? fmtPlural(I18N.history_baseline_status, meta.doc_count || 0)
+              : I18N.no_narrative_summary);
+
+        const corpusLabel = meta.is_baseline
+          ? fmt(I18N.history_docs_indexed, { n: meta.doc_count || 0 })
+          : fmt(I18N.history_docs_added_total, { added: meta.added_doc_count || 0, total: meta.doc_count || 0 });
+
+        const statItems = [
+          { label: I18N.stat_added, value: meta.added_count || 0, prefix: "+", always: true },
+          { label: I18N.stat_enriched, value: meta.enriched_count || 0, prefix: "+", always: !meta.is_baseline },
+          { label: I18N.stat_merged, value: meta.merged_count || 0, prefix: "", always: false },
+          { label: I18N.stat_split, value: meta.split_count || 0, prefix: "", always: false },
+          { label: I18N.stat_removed, value: meta.removed_count || 0, prefix: "-", always: false },
+          {
+            label: fmtPlural(I18N.stat_discrepancy, meta.new_discrepancy_count || 0),
+            value: meta.new_discrepancy_count || 0,
+            prefix: "+",
+            always: (meta.new_discrepancy_count || 0) > 0
+          },
+          { label: I18N.stat_unchanged, value: meta.unchanged_count || 0, prefix: "", always: !meta.is_baseline }
+        ].filter(s => s.always || s.value > 0);
+
+        const statsHtml = statItems.map(s => {
+          const displayVal = s.value > 0 && s.prefix ? `${s.prefix}${s.value}` : String(s.value);
+          return `
+            <span class="history-stat">
+              <span class="history-stat-val">${displayVal}</span>
+              <span>${escapeHtml(s.label)}</span>
+            </span>
+          `;
+        }).join("");
+
+        const shifts = (summary && Array.isArray(summary.shifts)) ? summary.shifts : [];
+        const shiftsHtml = shifts.length > 0
+          ? `
+            <ul class="history-shifts" aria-label="${escapeHtml(fmt(I18N.history_changes_aria, { period: periodLabel }))}">
+              ${shifts.map(shift => {
+                const cat = shift.category || "new_development";
+                const catLabel = shift.category_label || CATEGORY_LABELS[cat] || cat;
+                return `
+                  <li class="history-shift-item">
+                    <span class="history-shift-tag" data-category="${escapeHtml(cat)}">
+                      <span class="history-shift-dot" aria-hidden="true"></span>
+                      ${escapeHtml(catLabel)}
+                    </span>
+                    <p class="history-shift-title">${escapeHtml(shift.title || "")}</p>
+                    <p class="history-shift-summary">${escapeHtml(shift.summary || "")}</p>
+                  </li>
+                `;
+              }).join("")}
+            </ul>
+          `
+          : "";
+
+        return `
+          <li class="history-item ${isOpen ? "is-open" : ""}">
+            <button
+              type="button"
+              class="history-trigger"
+              data-history-index="${idx}"
+              aria-expanded="${isOpen}"
+              aria-controls="history-body-${idx}"
+            >
+              <span class="history-row-top">
+                <span class="history-date-group">
+                  <svg class="history-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M4.25 2.5L7.75 6L4.25 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="history-period">${escapeHtml(periodLabel)}</span>
+                </span>
+                <span class="history-level" data-level="${escapeHtml(shiftLevel)}">
+                  <span class="history-level-dot" aria-hidden="true"></span>
+                  <span>${escapeHtml(shiftLevelLabel)}</span>
+                </span>
+              </span>
+              <span class="history-preview">${escapeHtml(headline)}</span>
+            </button>
+            <div class="history-body" id="history-body-${idx}" ${isOpen ? "" : "hidden"}>
+              <p class="history-corpus">${escapeHtml(corpusLabel)}</p>
+              <h4 class="history-headline">${escapeHtml(headline)}</h4>
+              <p class="history-status">${escapeHtml(status)}</p>
+              <div class="history-stats">${statsHtml}</div>
+              ${shiftsHtml}
+            </div>
+          </li>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".history-trigger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-history-index"));
+          if (openHistoryIndices.has(idx)) {
+            openHistoryIndices.delete(idx);
+          } else {
+            openHistoryIndices.add(idx);
+          }
+          renderPreviousSummaries();
+          scheduleConnectors();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderSourceFilterControls();
+      updateLevelCounts();
+      renderBriefing();
+      renderPreviousSummaries();
+      renderTimeline();
+      scheduleConnectors();
+    }
+
+    document.querySelectorAll(".level-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        changedOnly = false;
+        discrepanciesOnly = false;
+        detailLevel = Number(btn.getAttribute("data-level"));
+        renderAll();
+      });
+    });
+
+    document.getElementById("changed-only-btn").addEventListener("click", () => {
+      changedOnly = !changedOnly;
+      if (changedOnly) discrepanciesOnly = false;
+      renderAll();
+    });
+
+    document.getElementById("discrepancies-only-btn").addEventListener("click", () => {
+      discrepanciesOnly = !discrepanciesOnly;
+      if (discrepanciesOnly) changedOnly = false;
+      renderAll();
+    });
+
+    document.getElementById("footer-expand-btn").addEventListener("click", () => {
+      if (changedOnly || discrepanciesOnly) {
+        changedOnly = false;
+        discrepanciesOnly = false;
+      } else {
+        stepUpDetailLevel();
+      }
+      renderAll();
+    });
+
+    document.getElementById("history-toggle-all").addEventListener("click", () => {
+      if (openHistoryIndices.size === PREVIOUS_SUMMARIES.length) {
+        openHistoryIndices.clear();
+      } else {
+        PREVIOUS_SUMMARIES.forEach((_, idx) => openHistoryIndices.add(idx));
+      }
+      renderPreviousSummaries();
+      scheduleConnectors();
+    });
+
+    document.getElementById("source-filter-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      setSourcePopoverOpen(!sourcePopoverOpen);
+    });
+
+    document.getElementById("source-search-input").addEventListener("input", (e) => {
+      sourceSearchQuery = e.target.value;
+      renderSourceFilterOptions();
+    });
+
+    document.getElementById("source-clear-btn").addEventListener("click", () => {
+      selectedSources.clear();
+      sourceSearchQuery = "";
+      document.getElementById("source-search-input").value = "";
+      renderAll();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (sourcePopoverOpen && !document.getElementById("source-filter").contains(e.target)) {
+        setSourcePopoverOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sourcePopoverOpen) {
+        setSourcePopoverOpen(false);
+        document.getElementById("source-filter-btn").focus();
+      }
+    });
+
+    window.addEventListener("scroll", scheduleConnectors, { passive: true });
+    window.addEventListener("resize", scheduleConnectors, { passive: true });
+    if (window.ResizeObserver) {
+      new ResizeObserver(scheduleConnectors).observe(document.getElementById("workspace"));
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
